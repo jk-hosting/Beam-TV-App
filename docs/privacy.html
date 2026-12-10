@@ -43,15 +43,16 @@
 <main>
   <p class="eyebrow">JK-Hosting apps</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 24 July 2026</p>
+  <p class="updated">Last updated: 10 December 2026</p>
 
   <section>
     <p>This policy covers all JK-Hosting apps, currently Beam and Glide.</p>
 
     <h2>The short version</h2>
-    <p><strong>JK-Hosting apps collect zero data.</strong> No analytics, no
-    tracking, no telemetry, no crash reports, no account system, no sign-up —
-    nothing leaves your device.</p>
+    <p><strong>JK-Hosting apps collect no personal data.</strong> No analytics,
+    no tracking, no telemetry, no crash reports, no account system, no sign-up.
+    The one exception is Beam&rsquo;s licence check, described below: it sends
+    an anonymous device code, nothing about you or your media.</p>
 
     <h2>Beam (Android TV)</h2>
     <p>Beam stores library metadata, watch history, playback position, and
@@ -63,9 +64,29 @@
       <li>Streaming from your Mega account or seedbox</li>
       <li>Fetching poster artwork and metadata from TMDB and OMDb</li>
       <li>Serving the local web dashboard to devices on your own network</li>
+      <li>Checking its licence with the JK-Hosting licence server</li>
     </ul>
-    <p style="margin-top: 12px;">There are no background pings, no
-    phone-home endpoints, and no third-party SDKs embedded in the app.</p>
+    <p style="margin-top: 12px;">Apart from the licence check, there are no
+    background pings and no third-party SDKs embedded in the app.</p>
+
+    <h2>Beam licence check</h2>
+    <p>To run the 7-day trial and keep a purchase tied to one TV, Beam sends
+    the licence server (<strong>jk-license.john0mccormack.workers.dev</strong>,
+    run on Cloudflare) a <strong>one-way hash</strong> of the TV&rsquo;s Android
+    device ID and of its Widevine DRM ID &mdash; the IDs themselves never leave
+    the TV &mdash; plus the app&rsquo;s package name and version. Beam checks
+    when it starts, every few hours during the trial and about once a day after
+    purchase.</p>
+    <p>The server stores those hashes with the trial dates, the TV code shown in
+    the app, the app version, the date of the last check, and, if you buy, the Stripe checkout
+    and payment IDs of that purchase so refunds and moves can be handled. It
+    stores no name, email address, IP address or library information;
+    Cloudflare uses your IP address only to deliver and rate-limit the
+    request. If an unlocked TV can&rsquo;t reach the licence server, Beam
+    briefly contacts TMDB and Mega to see whether the internet is working.</p>
+    <p>To have a TV&rsquo;s licence record deleted, reply to your Stripe receipt
+    email with the TV code. Deleting it ends that TV&rsquo;s trial or
+    purchase.</p>
 
     <h2>Glide (phones, tablets and foldables)</h2>
     <p>Glide stores reading positions, bookmarks, per-file layout settings, and
@@ -75,16 +96,17 @@
     <h2>Payments</h2>
     <p>Purchases are handled entirely by <strong>Stripe</strong> on their
     hosted checkout page. The apps never see, process, or store your payment
-    details. Stripe's own privacy policy applies to that transaction:
-    <a href="https://stripe.com/privacy">stripe.com/privacy</a>.</p>
+    details. When you buy Beam, Stripe tells the licence server that the
+    purchase is complete (checkout ID, payment ID and the TV code you paid
+    for) so it can unlock that TV. Stripe's own privacy policy applies to that
+    transaction: <a href="https://stripe.com/privacy">stripe.com/privacy</a>.</p>
 
     <h2>Children</h2>
-    <p>The apps do not collect data from anyone, including children.</p>
+    <p>The apps do not collect personal data from anyone, including children.</p>
 
     <h2>Changes</h2>
-    <p>If this policy ever changes, the updated version will be posted here
-    with a new date. Given that the policy is "we collect nothing," changes
-    are unlikely.</p>
+    <p>If this policy changes, the updated version will be posted here with a
+    new date.</p>
 
     <h2>Contact</h2>
     <p>Questions? Reply to your Stripe receipt email or visit
