@@ -1,553 +1,309 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="has-subnav">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beam Books — PDF, EPUB and comic reader for Android</title>
-<meta name="description" content="Beam Books is a fast, focused reader for PDFs, EPUB books, comics (CBZ, CBR) and text files. Multi-document tabs, auto-resume, bookmarks, night mode, and layouts that flow across phone, tablet and foldable. Free for 7 days, then €3.99 once." />
-<meta name="theme-color" content="#0c0d12" />
-<!-- Open Graph -->
-<meta property="og:title" content="Beam Books — PDF, EPUB and comic reader" />
-<meta property="og:description" content="Read more. Fumble less. A fast, focused reader for PDFs, EPUB books, comics and text files." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="assets/screenshots/library.png?v=4" />
-<link rel="icon" type="image/jpeg" href="assets/icons/app_icon_2_dark_color.jpg" />
-<link rel="canonical" href="https://streamwithbeam.com/books/" />
+<meta name="description" content="Beam Books: a fast, focused reader for PDFs, EPUB books, comics (CBZ, CBR) and text files. Tabs, auto-resume, bookmarks, night mode and layouts for phone, tablet and foldable. Free for 7 days, then €3.99 once.">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beam Books — PDF, EPUB and comic reader for Android">
+<meta property="og:description" content="A fast, focused reader for PDFs, EPUB books, comics and text files. Free for 7 days, then €3.99 once.">
+<meta property="og:url" content="https://streamwithbeam.com/books/">
+<meta property="og:image" content="https://streamwithbeam.com/books/assets/screenshots/library.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beam Books — PDF, EPUB and comic reader for Android">
+<meta name="twitter:description" content="A fast, focused reader for PDFs, EPUB books, comics and text files. Free for 7 days, then €3.99 once.">
+<meta name="twitter:image" content="https://streamwithbeam.com/books/assets/screenshots/library.png">
+<link rel="canonical" href="https://streamwithbeam.com/books/">
+<link rel="icon" type="image/svg+xml" href="assets/icons/beam-books.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
 <style>
-  :root{
-    --bg:#0c0d12; --bg-2:#101118; --surface:#15161f; --surface-2:#1b1d27;
-    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
-    --text:#f4f4f7; --muted:#a3a4b0; --faint:#71727e;
-    --brand:#7c3aed; --brand-2:#5B21B6; --lav:#c4b5fd;
-    --g-lib:#5B21B6; --g-mem:#2563EB; --g-find:#0891B2; --g-read:#059669; --g-txt:#CA8A04; --g-sec:#B91C1C;
-    --maxw:1120px; --radius:20px;
-    --shadow:0 30px 80px -30px rgba(0,0,0,.75);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--lav);
-    padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(124,58,237,.08);
-  }
-  h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
-  .muted{color:var(--muted)}
-
-  /* ---------- Header ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(12,13,18,.72);backdrop-filter:saturate(160%) blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.01em}
-  .logo{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:0 6px 18px -6px rgba(124,58,237,.8)}
-  .nav-links{display:flex;gap:30px;font-size:15px;font-weight:500}
-  .nav-links a{color:var(--muted);transition:color .18s}
-  .nav-links a:hover{color:var(--text)}
-  .nav-cta{display:flex;align-items:center;gap:14px}
-
-  /* ---------- More-apps top bar (matches Beam's .appbar) ---------- */
-  .topbar{display:flex;justify-content:center;align-items:center;gap:11px;flex-wrap:wrap;
-    padding:9px 24px;font-size:.82rem;color:var(--muted);background:var(--bg-2);border-bottom:1px solid var(--line)}
-  .topbar .ma-label{font-weight:600;letter-spacing:.02em}
-  .topbar a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text);
-    padding:5px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);
-    transition:border-color .2s,color .2s}
-  .topbar a:hover{border-color:var(--lav);color:var(--lav)}
-  .topbar a svg{width:12px;height:12px;opacity:.7}
-
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;
-    border:1px solid transparent;cursor:pointer;transition:transform .12s ease,box-shadow .2s,background .2s;white-space:nowrap;
-  }
-  .btn-primary{
-    background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;
-    box-shadow:0 10px 30px -10px rgba(124,58,237,.75),inset 0 1px 0 rgba(255,255,255,.25);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(124,58,237,.9)}
-  .btn-ghost{background:var(--surface-2);color:var(--text);border-color:var(--line-2)}
-  .btn-ghost:hover{background:#232532;transform:translateY(-2px)}
-  .btn-lg{padding:16px 30px;font-size:16.5px;border-radius:14px}
-  .btn-sm{padding:9px 16px;font-size:14px}
-
-  /* ---------- Hero ---------- */
-  .hero{position:relative;padding:84px 0 40px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:-30% 0 auto;height:720px;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(60% 55% at 20% 8%,rgba(124,58,237,.30),transparent 60%),
-      radial-gradient(50% 50% at 88% 0%,rgba(37,99,235,.22),transparent 60%),
-      radial-gradient(40% 40% at 60% 40%,rgba(8,145,178,.14),transparent 60%);
-    filter:blur(6px);
-  }
-  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(38px,6vw,66px);font-weight:850;margin:22px 0 0}
-  .hero h1 .accent{background:linear-gradient(90deg,#c4b5fd,#8b5cf6 55%,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.sub{font-size:clamp(16.5px,2.1vw,19.5px);color:var(--muted);margin:20px 0 0;max-width:560px}
-  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-  .trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;color:var(--faint);font-size:14px;font-weight:600}
-  .trust span{display:inline-flex;align-items:center;gap:8px}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--lav);flex:none}
-
-  /* ---------- Phone frame ---------- */
-  .phone{
-    position:relative;border-radius:24px;padding:0;overflow:hidden;
-    border:1px solid var(--line-2);background:#000;
-    box-shadow:var(--shadow),0 0 0 8px rgba(255,255,255,.02);
-  }
-  .phone::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
-  .hero-phone{position:relative;justify-self:center;max-width:330px;width:100%}
-  .hero-phone .glow{position:absolute;inset:-14% -18%;z-index:-1;background:radial-gradient(50% 50% at 50% 45%,rgba(124,58,237,.45),transparent 70%);filter:blur(24px)}
-
-  /* ---------- Stat strip ---------- */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
-  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:26px 0}
-  .stat{text-align:center}
-  .stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
-  .stat span{color:var(--faint);font-size:13.5px;font-weight:600;letter-spacing:.02em}
-
-  /* ---------- Feature sections ---------- */
-  section.feature{padding:88px 0}
-  .feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .feat.rev .copy{order:2}
-  .feat .shot{display:flex;justify-content:center}
-  .feat .phone{max-width:300px}
-  .feat h2{font-size:clamp(27px,3.6vw,40px);font-weight:820;margin:16px 0 0}
-  .feat p.lead{color:var(--muted);font-size:17.5px;margin:16px 0 0;max-width:520px}
-  .flist{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:13px}
-  .flist li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#d9dae1}
-  .flist svg{flex:none;margin-top:3px}
-  .grp-lib{--c:var(--g-lib)} .grp-mem{--c:var(--g-mem)} .grp-find{--c:var(--g-find)}
-  .grp-read{--c:var(--g-read)} .grp-txt{--c:var(--g-txt)} .grp-sec{--c:var(--g-sec)}
-  .eyebrow.tag{color:#fff;border-color:transparent;background:var(--c);box-shadow:0 8px 22px -10px var(--c)}
-  .dual{display:flex;gap:18px;justify-content:center;align-items:flex-start}
-  .dual .phone{max-width:210px}
-  .dual .phone:last-child{margin-top:36px}
-  /* Day / Night — half-height device cards */
-  .dn{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;max-width:460px;margin:0 auto}
-  .dn-card{position:relative;border:1px solid var(--line-2);border-radius:24px;overflow:hidden;background:#000;box-shadow:var(--shadow);aspect-ratio:5/6}
-  .dn-card img{width:100%;height:100%;object-fit:cover;object-position:top center}
-  .dn-card::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
-  .dn-label{position:absolute;left:11px;top:11px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:999px;background:rgba(10,10,14,.6);backdrop-filter:blur(8px);border:1px solid var(--line-2)}
-
-  /* ---------- Feature grid ---------- */
-  .band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-head{text-align:center;max-width:640px;margin:0 auto 52px}
-  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:820;margin-top:16px}
-  .sec-head p{color:var(--muted);font-size:17px;margin-top:14px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px 24px;transition:transform .16s ease,border-color .2s,background .2s;
-  }
-  .card:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--surface-2)}
-  .card .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:rgba(124,58,237,.14);border:1px solid var(--line-2)}
-  .card h3{font-size:18px;font-weight:750}
-  .card p{color:var(--muted);font-size:14.5px;margin:9px 0 0}
-
-  /* ---------- Chips ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:820px;margin:0 auto}
-  .chip{font-size:13.5px;font-weight:650;padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);color:#dcdce3;background:var(--surface)}
-
-  /* ---------- Pricing ---------- */
-  .price-wrap{display:flex;justify-content:center}
-  .price-card{
-    position:relative;max-width:480px;width:100%;background:linear-gradient(180deg,var(--surface-2),var(--surface));
-    border:1px solid var(--line-2);border-radius:26px;padding:40px 36px;text-align:center;
-    box-shadow:var(--shadow);
-  }
-  .price-card::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1px;background:linear-gradient(180deg,rgba(196,181,253,.5),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-  .price-badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lav);margin-bottom:18px}
-  .price{font-size:60px;font-weight:850;letter-spacing:-.03em;line-height:1}
-  .price small{font-size:19px;font-weight:700;color:var(--muted);vertical-align:super;margin-right:2px}
-  .price-sub{color:var(--muted);margin-top:10px;font-size:15px}
-  .price-list{list-style:none;padding:0;margin:26px 0;text-align:left;display:flex;flex-direction:column;gap:12px}
-  .price-list li{display:flex;gap:11px;font-size:15.5px;color:#dcdce3}
-  .reassure{margin-top:16px;color:var(--faint);font-size:13px}
-
-  /* ---------- FAQ ---------- */
-  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;transition:border-color .2s}
-  details[open]{border-color:var(--line-2)}
-  summary{cursor:pointer;list-style:none;font-weight:700;font-size:16.5px;padding:16px 0;display:flex;justify-content:space-between;align-items:center}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--lav);font-size:22px;font-weight:400;transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{margin:0 0 18px;color:var(--muted);font-size:15px}
-
-  /* ---------- CTA banner ---------- */
-  .cta-banner{position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:28px;padding:56px 40px;text-align:center;background:linear-gradient(120deg,#1a1130,#0f1430)}
-  .cta-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 120% at 50% 0%,rgba(124,58,237,.35),transparent 60%);pointer-events:none}
-  .cta-banner h2{position:relative;font-size:clamp(28px,4vw,44px);font-weight:850}
-  .cta-banner p{position:relative;color:var(--muted);margin:14px auto 28px;max-width:520px;font-size:17px}
-
-  /* ---------- Footer ---------- */
-  footer{border-top:1px solid var(--line);padding:52px 0 40px;background:var(--bg-2)}
-  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
-  .foot-brand{max-width:340px}
-  .foot-brand p{color:var(--muted);font-size:14.5px;margin:14px 0 0}
-  .foot-links{display:flex;gap:56px;flex-wrap:wrap}
-  .foot-col h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
-  .foot-col a{display:block;color:var(--muted);font-size:14.5px;margin-bottom:10px;transition:color .18s}
-  .foot-col a:hover{color:var(--text)}
-  .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px}
-  .stack{color:var(--faint);font-size:12.5px;margin-top:8px}
-
-  /* ---------- Responsive ---------- */
-  @media(max-width:900px){
-    .nav-links{display:none}
-    .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
-    .hero-phone{order:-1}
-    .hero-actions,.trust{justify-content:center}
-    .hero p.sub{margin-left:auto;margin-right:auto}
-    .feat{grid-template-columns:1fr;gap:34px;text-align:center}
-    .feat.rev .copy{order:0}
-    .flist{align-items:center} .flist li{text-align:left}
-    .flist{max-width:420px;margin-left:auto;margin-right:auto}
-    .cards{grid-template-columns:1fr 1fr}
-    .strip-grid{grid-template-columns:1fr 1fr;gap:22px 12px}
-  }
-  @media(max-width:560px){
-    .cards{grid-template-columns:1fr}
-    .price-card{padding:32px 22px}
-    section.feature{padding:64px 0}
-    .nav-cta .btn-lg{display:none}
-  }
+  /* Beam Books only: app icon, phone screenshots beside the text, FAQ. */
+  .appicon{width:64px; height:64px; border-radius:14px; margin-bottom:18px; box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .bshots{display:flex; gap:20px; justify-content:center; align-items:flex-start}
+  .bshots figure{margin:0; flex:0 1 225px; min-width:0}
+  .bshots.one figure{flex-basis:255px}
+  .bshots figure+figure{margin-top:40px}
+  .faq{display:grid; gap:12px; margin-top:28px}
+  .faq details{background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:0 18px; transition:border-color .2s}
+  .faq details[open]{border-color:var(--line)}
+  .faq summary{padding:15px 0; font-weight:600}
+  .faq summary:hover{color:var(--accent)}
+  .faq details p{margin:0 0 16px; color:var(--muted); font-size:.95rem}
+  .faq details a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+  @media(max-width:560px){ .bshots{gap:12px} .bshots figure+figure{margin-top:24px} }
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- ============ MORE APPS ============ -->
-<div class="topbar">
-  <span class="ma-label">More apps</span>
+<div class="appbar">
+  <span class="lbl">More apps</span>
   <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-  <a href="../">Beam<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </div>
 
-<!-- ============ HEADER ============ -->
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img class="logo" src="assets/icons/app_icon_2_dark_color.jpg" alt="Beam Books app icon" width="34" height="34" />
-      Beam Books
-    </a>
-    <nav class="nav-links">
-      <a href="#library">Library</a>
-      <a href="#reading">Reading</a>
-      <a href="#navigate">Navigate</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="https://get.streamwithbeam.com/books">Try free</a>
+<nav>
+  <div class="wrap">
+    <a href="../index.html" class="brand"><span class="mark"><svg viewBox="0 0 100 100"><polygon points="35,25 78,50 35,75" fill="#7EA6FF"/></svg></span>Beam</a>
+    <div class="navlinks" id="navlinks">
+      <a href="../tv.html">Beam TV</a>
+      <a href="../mobile.html">Mobile</a>
+      <a href="../receiver.html">Receiver</a>
+      <a href="../setup.html">Setup</a>
+      <a href="./" aria-current="page">Beam Books</a>
+      <a class="menu-cta" href="https://get.streamwithbeam.com/books">Try Beam Books free</a>
+    </div>
+    <a class="btn small nav-cta" href="https://get.streamwithbeam.com/books">Try Beam Books free</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<header class="phero">
+  <div class="wrap">
+    <img class="appicon" src="assets/icons/beam-books.svg" alt="Beam Books icon" width="64" height="64">
+    <span class="eyebrow">Beam Books · PDF, EPUB &amp; comics · Android phones &amp; tablets</span>
+    <h1>Read more. <span class="accent">Fumble less.</span></h1>
+    <p class="lead">A fast, focused reader for PDFs, EPUB books, comics and text files. Open your whole library as tabs and pick up on the exact page you left, every time, on phone, tablet and foldable.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
+      <a class="btn-ghost" href="#install">How to install</a>
+    </div>
+    <div class="pills">
+      <span class="pill">Free for 7 days</span>
+      <span class="pill">Then <b>€3.99</b>, once</span>
+      <span class="pill">PDF · EPUB · CBZ · CBR · TXT</span>
+      <span class="pill">Android 7.0+</span>
     </div>
   </div>
 </header>
 
-<a id="top"></a>
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="copy">
-      <span class="eyebrow">PDF · EPUB · Comics</span>
-      <h1>Read more.<br /><span class="accent">Fumble less.</span></h1>
-      <p class="sub">A fast, focused reader for PDFs, EPUB books, comics <em>and</em> text files. Open your whole library as tabs, pick up on the exact page you left — every time — on phone, tablet and foldable.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
-        <a class="btn btn-ghost btn-lg" href="#library">See it in action</a>
-      </div>
-      <div class="trust">
-        <span><i class="dot"></i>Free for 7 days</span>
-        <span><i class="dot"></i>Then €3.99, once</span>
-        <span><i class="dot"></i>PDF · EPUB · CBZ · CBR · TXT</span>
-        <span><i class="dot"></i>Android</span>
-      </div>
-    </div>
-    <div class="hero-phone">
-      <div class="glow"></div>
-      <div class="phone"><img src="assets/screenshots/library.png?v=4" alt="Beam Books library screen showing pinned documents and reading progress" width="1080" height="2400" /></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STAT STRIP ============ -->
-<div class="strip">
-  <div class="wrap strip-grid">
-    <div class="stat"><b>Tabs</b><span>Your whole library at once</span></div>
-    <div class="stat"><b>Auto-resume</b><span>Land on your exact page</span></div>
-    <div class="stat"><b>8× zoom</b><span>Pinch, pan &amp; double-tap</span></div>
-    <div class="stat"><b>Phone · Tablet · Fold</b><span>Adaptive on every screen</span></div>
-  </div>
-</div>
-
-<!-- ============ FEATURE 1 — LIBRARY ============ -->
-<section class="feature grp-lib" id="library">
-  <div class="wrap feat">
-    <div class="copy">
-      <span class="eyebrow tag">Your library — in tabs</span>
-      <h2>Every document you own, one tap away.</h2>
-      <p class="lead">Beam Books treats your files like a library you actually live in — not a pile of one-offs. Open several at once, pin the ones you reach for, and see how far you are before you even open them.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Multi-document tabs — switch instantly, like a browser for your books</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pin the important ones to the top of your library</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Search, and sort by name, date added, recently opened or modified</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading progress on every file: <code>p.45 / 500 · 9% · 3.2&nbsp;MB</code></li>
-      </ul>
-    </div>
-    <div class="shot"><div class="phone"><img loading="lazy" src="assets/screenshots/reading-tabs.png?v=4" alt="Reading view with document tabs along the bottom" width="1080" height="2400" /></div></div>
-  </div>
-</section>
-
-<!-- ============ FEATURE 2 — MEMORY ============ -->
-<section class="feature grp-mem" id="reading">
-  <div class="wrap feat rev">
-    <div class="copy">
-      <span class="eyebrow tag">Never lose your place</span>
-      <h2>Pick up exactly where you stopped.</h2>
-      <p class="lead">Every file remembers its own page, layout and position — independently. Close the app, reopen a week later, and you're right back on the line you were reading.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-mem)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Auto-resume to your exact last page</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-mem)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Per-file memory — page, layout and position saved separately</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-mem)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bookmark any page and jump straight back whenever you like</li>
-      </ul>
-    </div>
-    <div class="shot"><div class="phone"><img loading="lazy" src="assets/screenshots/bookmarks.png?v=4" alt="Bookmarks panel listing saved pages" width="1080" height="2400" /></div></div>
-  </div>
-</section>
-
-<!-- ============ FEATURE 3 — FIND ============ -->
-<section class="feature grp-find" id="navigate">
-  <div class="wrap feat">
-    <div class="copy">
-      <span class="eyebrow tag">Find anything, instantly</span>
-      <h2>Get to the right page in seconds.</h2>
-      <p class="lead">Long manuals and dense guides stop being a chore. Search inside the document, jump through its outline, or go straight to a page number.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-find)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>In-document search with next / previous match</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-find)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Table of Contents — tap through the built-in outline</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-find)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Go to page — type a number and you're there</li>
-      </ul>
-    </div>
-    <div class="shot dual">
-      <div class="phone"><img loading="lazy" src="assets/screenshots/contents.png?v=6" alt="Table of Contents panel" width="1080" height="2400" /></div>
-      <div class="phone"><img loading="lazy" src="assets/screenshots/go-to-page.png?v=4" alt="Go to page dialog" width="1080" height="2400" /></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FEATURE 4a — DAY / NIGHT ============ -->
-<section class="feature grp-read">
-  <div class="wrap feat rev">
-    <div class="copy">
-      <span class="eyebrow tag">Read it your way</span>
-      <h2>Comfortable reading — day or night.</h2>
-      <p class="lead">Beam Books' clean dark interface keeps distractions away, and night mode inverts page colours for comfortable low-light reading. Tap once to go full-screen and let the page take over.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Night invert for comfortable low-light reading</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Immersive full-screen — tap to let the page take over</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Smooth pinch-zoom to 8× and free pan without losing your place</li>
-      </ul>
-    </div>
-    <div class="shot">
-      <div class="dn">
-        <div class="dn-card"><span class="dn-label">Day</span><img loading="lazy" src="assets/screenshots/layout-day.jpg?v=7" alt="Reading view in day mode" /></div>
-        <div class="dn-card"><span class="dn-label">Night</span><img loading="lazy" src="assets/screenshots/layout-night.png?v=4" alt="Reading view in night mode" /></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FEATURE 4b — PAGE LAYOUTS ============ -->
-<section class="feature grp-read">
-  <div class="wrap feat">
-    <div class="copy">
-      <span class="eyebrow tag">Page layouts</span>
-      <h2>Single, double or cover — you choose.</h2>
-      <p class="lead">Pick the layout that suits the document and the device in your hands. Beam Books remembers your choice for every file and restores it automatically next time you open it.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Single — one page at a time</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Double — two pages side by side</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Cover — book-style with a standalone cover page</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Layout remembered per file, restored automatically</li>
-      </ul>
-    </div>
-    <div class="shot"><div class="phone"><img loading="lazy" src="assets/screenshots/layout-picker.png?v=1" alt="Page Layout picker showing Single, Double and Cover options" width="1080" height="2400" /></div></div>
-  </div>
-</section>
-
-<!-- ============ FEATURE 5 — CONTROLS ============ -->
-<section class="feature grp-lib">
-  <div class="wrap feat rev">
-    <div class="copy">
-      <span class="eyebrow tag">Powerful, out of the way</span>
-      <h2>Every control, one tap from the page.</h2>
-      <p class="lead">A clean toolbar keeps bookmarks, contents, page jumps and layout within reach — then gets out of your way so nothing sits between you and what you're reading.</p>
-      <ul class="flist">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Smooth pinch-zoom to 8×, double-tap zoom and free pan — without losing your place</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Contents, bookmarks, go-to-page and layout in one menu</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--g-lib)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Clean dark interface designed to disappear while you read</li>
-      </ul>
-    </div>
-    <div class="shot"><div class="phone"><img loading="lazy" src="assets/screenshots/toolbar-menu.png?v=7" alt="Toolbar overflow menu showing Table of Contents, Bookmarks, Go to page, Page layout and Close" width="1080" height="2400" /></div></div>
-  </div>
-</section>
-
-<!-- ============ FEATURE GRID ============ -->
-<div class="band">
-  <section class="feature" id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Everything you get</span>
-        <h2>Built for the way you actually read.</h2>
-        <p>One focused app for your documents, books and comics — the big features above, plus all the details that make daily reading effortless.</p>
-      </div>
-      <div class="cards">
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z" stroke="var(--lav)" stroke-width="2" stroke-linejoin="round"/><path d="M4 21h14" stroke="var(--lav)" stroke-width="2" stroke-linecap="round"/></svg></div><h3>EPUB books</h3><p>Reflowing text that fits your screen, with contents, adjustable text size and night mode. Your place is saved to the exact spot in the chapter.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="16" rx="1.5" stroke="var(--lav)" stroke-width="2"/><rect x="13" y="4" width="8" height="16" rx="1.5" stroke="var(--lav)" stroke-width="2"/></svg></div><h3>Comics: CBZ &amp; CBR</h3><p>Single pages or two-page spreads, with wide spreads kept whole. Pinch or double-tap to zoom, tap the edges to turn, and drag a slider to any page.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 12H5M11 6l-6 6 6 6" stroke="var(--lav)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Manga, right to left</h3><p>Read right to left with one tap. Comics tagged as manga open that way by themselves, and every comic remembers its own direction.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="var(--lav)" stroke-width="2"/><path d="M3 9h18" stroke="var(--lav)" stroke-width="2"/></svg></div><h3>Text files too</h3><p>Open <code>.txt</code> in a dedicated reading view with adjustable text size — and Beam Books remembers your spot there too.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="var(--lav)" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="var(--lav)" stroke-width="2"/></svg></div><h3>Password &amp; encrypted PDFs</h3><p>Unlock protected documents with a clean prompt — and a friendly retry if the password's wrong.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke="var(--lav)" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Graceful with bad files</h3><p>Calm, clear messaging when a file is missing, damaged or unreadable. No crashes, no confusion.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="10" height="18" rx="2" stroke="var(--lav)" stroke-width="2"/><path d="M15 7h5v14h-8" stroke="var(--lav)" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Every screen</h3><p>Adaptive layout tuned for phones, large tablets and foldable / dual-screen devices.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="var(--lav)" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Sort &amp; filter</h3><p>Order your collection by name, date added, recently opened or last modified — instantly.</p></div>
-        <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--lav)" stroke-width="2"/><path d="M12 7v5l3 2" stroke="var(--lav)" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Rich file details</h3><p>Type, size, page count, location, date added and last opened — all at a glance.</p></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ============ CHIPS ============ -->
-<section class="feature">
+<div class="subnav" aria-label="On this page">
   <div class="wrap">
-    <div class="sec-head"><h2>All of it, in one app.</h2></div>
-    <div class="chips">
-      <span class="chip">Tabbed reading</span><span class="chip">Pin to top</span><span class="chip">Library search</span>
-      <span class="chip">Sort &amp; filter</span><span class="chip">Reading progress</span><span class="chip">Auto-resume</span>
-      <span class="chip">Per-file memory</span><span class="chip">Bookmarks</span><span class="chip">Find in document</span>
-      <span class="chip">Table of Contents</span><span class="chip">Go to page</span><span class="chip">Single · Double · Cover</span>
-      <span class="chip">Zoom to 8× + pan</span><span class="chip">Immersive full-screen</span><span class="chip">Night invert</span>
-      <span class="chip">EPUB books</span><span class="chip">CBZ &amp; CBR comics</span><span class="chip">Two-page spreads</span>
-      <span class="chip">Manga right to left</span><span class="chip">Page slider</span>
-      <span class="chip">.txt support</span><span class="chip">Adjustable text size</span><span class="chip">Password / encrypted PDFs</span>
-      <span class="chip">Damaged-file safe</span><span class="chip">Phone · Tablet · Foldable</span>
-    </div>
+    <a href="#library">Library</a>
+    <a href="#reading">Resume</a>
+    <a href="#navigate">Find</a>
+    <a href="#night">Day &amp; night</a>
+    <a href="#layouts">Layouts</a>
+    <a href="#formats">Formats</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a href="#price">Price</a>
   </div>
-</section>
+</div>
 
-<!-- ============ PRICING ============ -->
-<div class="band">
-  <section class="feature" id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Pricing</span>
-        <h2>Try it free. Buy once.</h2>
-        <p>Every feature free for 7 days. Then one payment unlocks Beam Books on your device for good. No subscription, no accounts, no ads.</p>
-      </div>
-      <div class="price-wrap">
-        <div class="price-card">
-          <div class="price-badge">Free 7-day trial</div>
-          <div class="price"><small>€</small>3.99</div>
-          <div class="price-sub">Once, per device · after the trial</div>
-          <ul class="price-list">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every feature — nothing locked behind a tier</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No subscription, ever</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlocked devices keep working offline</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Your files stay on your device</li>
-          </ul>
-          <a class="btn btn-primary btn-lg" href="https://get.streamwithbeam.com/books" style="width:100%">Try free for 7 days</a>
-          <div class="reassure">Unlock from inside the app · Secure checkout via Stripe · Invoice included</div>
+<section id="library">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <span class="eyebrow">Library</span>
+        <h2>Every document you own, one tap away</h2>
+        <p class="muted">Beam Books treats your files like a library you live in, not a pile of one-offs. Open several at once, pin the ones you reach for, and see how far you are before you open them.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Tabs.</b> Open several documents and switch between them like browser tabs.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Pinned.</b> Keep the important ones at the top of the library.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Search and sort.</b> By name, date added, recently opened or last modified.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Progress on every file.</b> Page, percent and size at a glance, such as p.45 / 500 · 9% · 3.2 MB.</span></div>
         </div>
       </div>
+      <div class="bshots">
+        <figure><div class="phone"><img src="assets/screenshots/library.png" alt="Beam Books library with pinned files and reading progress"></div><figcaption>Pinned files and progress</figcaption></figure>
+        <figure><div class="phone"><img src="assets/screenshots/toolbar-menu.png" alt="Reading view with document tabs along the bottom and the toolbar menu open" loading="lazy"></div><figcaption>Tabs along the bottom, every control in one menu</figcaption></figure>
+      </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- ============ FAQ ============ -->
-<section class="feature">
+<section id="reading">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Good to know.</h2></div>
+    <div class="split rev">
+      <div class="txt">
+        <span class="eyebrow">Resume</span>
+        <h2>Pick up exactly where you stopped</h2>
+        <p class="muted">Every file remembers its own page, layout and position. Close the app, come back a week later, and you are on the line you were reading.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Auto-resume.</b> Every file opens on your last page.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Per-file memory.</b> Page, layout and position are saved for each file separately.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Bookmarks.</b> Mark any page and jump straight back to it.</span></div>
+        </div>
+      </div>
+      <div class="bshots one">
+        <figure><div class="phone"><img src="assets/screenshots/bookmarks.png" alt="Bookmarks panel listing saved pages" loading="lazy"></div><figcaption>Bookmarks</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="navigate">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <span class="eyebrow">Find</span>
+        <h2>Get to the right page in seconds</h2>
+        <p class="muted">Long manuals and dense guides stop being a chore. Search inside the document, jump through its contents, or go straight to a page number.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Search.</b> Find text in the document, with next and previous match.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Table of contents.</b> Tap through the document's own outline.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Go to page.</b> Type a number and you are there.</span></div>
+        </div>
+      </div>
+      <div class="bshots">
+        <figure><div class="phone"><img src="assets/screenshots/contents.png" alt="Table of contents panel" loading="lazy"></div><figcaption>Table of contents</figcaption></figure>
+        <figure><div class="phone"><img src="assets/screenshots/go-to-page.png" alt="Go to page dialog" loading="lazy"></div><figcaption>Go to page</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="night">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="txt">
+        <span class="eyebrow">Day &amp; night</span>
+        <h2>Comfortable reading, day or night</h2>
+        <p class="muted">The dark interface keeps distractions away, and night mode inverts page colours for low light. Tap once to go full screen and let the page take over.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Night mode.</b> Inverts page colours for reading in the dark.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Full screen.</b> One tap hides everything but the page.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Zoom to 8×.</b> Pinch, double-tap and pan freely without losing your place.</span></div>
+        </div>
+      </div>
+      <div class="bshots">
+        <figure><div class="phone"><img src="assets/screenshots/layout-day.png" alt="Reading view in day mode" loading="lazy"></div><figcaption>Day</figcaption></figure>
+        <figure><div class="phone"><img src="assets/screenshots/layout-night.png" alt="Reading view in night mode" loading="lazy"></div><figcaption>Night</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layouts">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <span class="eyebrow">Layouts</span>
+        <h2>Single, double or cover</h2>
+        <p class="muted">Pick the layout that suits the document and the device in your hands. Every file keeps its own choice and opens with it next time.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Single.</b> One page at a time.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Double.</b> Two pages side by side.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Cover.</b> Book style, with the cover on its own.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Out of the way.</b> Contents, bookmarks, go to page and layout sit in one menu, and the toolbar hides while you read.</span></div>
+        </div>
+      </div>
+      <div class="bshots one">
+        <figure><div class="phone"><img src="assets/screenshots/layout-picker.png" alt="Page layout picker with Single, Double and Cover" loading="lazy"></div><figcaption>Page layout</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formats" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Formats &amp; more</span>
+      <h2>Built for the way you read</h2>
+      <p>PDFs get the full reader. Books, comics and text files each get a view made for them.</p>
+    </div>
+    <div class="grid3">
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21h14"/></svg></div><h3>EPUB books</h3><p>Text that reflows to fit your screen, with contents, adjustable text size and night mode. Your place is saved to the exact spot in the chapter.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></div><h3>Comics: CBZ &amp; CBR</h3><p>Single pages or two-page spreads, with wide spreads kept whole. Pinch or double-tap to zoom, tap the edges to turn, and drag a slider to any page.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></div><h3>Manga, right to left</h3><p>Read right to left with one tap. Comics tagged as manga open that way by themselves, and every comic remembers its own direction.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><h3>Text files too</h3><p>Plain .txt files open in a reading view with adjustable text size, and Beam Books remembers your spot there too.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Password-protected PDFs</h3><p>Unlock protected documents with a simple prompt, and try again if the password is wrong.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/></svg></div><h3>Safe with bad files</h3><p>A clear message when a file is missing, damaged or unreadable. No crashes.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M15 7h5v14h-8"/></svg></div><h3>Every screen</h3><p>Layouts tuned for phones, large tablets and foldable or dual-screen devices.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Sort &amp; filter</h3><p>Order your collection by name, date added, recently opened or last modified.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>File details</h3><p>Type, size, page count, location, date added and last opened, all in one place.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip hot">PDF · EPUB · CBZ · CBR · TXT</span>
+      <span class="chip">Android 7.0+ phones, tablets &amp; foldables</span>
+      <span class="chip">Two-page spreads</span>
+      <span class="chip">Night mode</span>
+      <span class="chip">No account</span>
+      <span class="chip">No ads</span>
+      <span class="chip">Files stay on your device</span>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Install</span>
+      <h2>Get it on your phone or tablet</h2>
+      <p>Beam Books installs from streamwithbeam.com. It runs on 64-bit Android phones, tablets and foldables with Android 7.0 or newer.</p>
+    </div>
+    <ol class="steps-list">
+      <li>On the device, open <a href="https://get.streamwithbeam.com/books">get.streamwithbeam.com/books</a> and tap <b>Download Beam Books</b>.</li>
+      <li>Open the downloaded .apk. If Android asks, allow your browser to install apps: <span class="path">Install unknown apps</span>.</li>
+      <li>Install, then open Beam Books and add your files. The 7-day trial starts the first time it goes online.</li>
+      <li>To keep it, tap <b>Unlock</b> in the app and pay €3.99 on the page it opens. The device unlocks within seconds and keeps working offline.</li>
+    </ol>
+    <div class="note"><span class="tag">Bought Glide?</span> &nbsp;Glide is now Beam Books and installs as a new app. Reply to your Glide receipt email with the device code Beam Books shows, and we'll unlock that device for free.</div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good to know</h2>
+    </div>
     <div class="faq">
-      <details><summary>What files does Beam Books open?</summary><p>PDF, EPUB, comic archives (<code>.cbz</code> and <code>.cbr</code>) and plain-text <code>.txt</code> files. PDFs get the full reader — tabs, layouts, search, bookmarks, night mode. EPUB books reflow to your screen with adjustable text size. Comics open as pages or two-page spreads, right to left for manga. Text files open in a dedicated reading view.</p></details>
-      <details><summary>Which devices are supported?</summary><p>64-bit Android phones, tablets, and foldable / dual-screen devices running Android 7.0 or newer. The layout adapts to whatever screen is in your hands.</p></details>
-      <details><summary>How do the trial and the purchase work?</summary><p>Download Beam Books and open it: the 7-day trial starts the first time it goes online. To buy, tap Unlock in the app and pay €3.99 on the page it opens. The device unlocks within seconds and keeps working offline from then on. Moving to a new device? Release the old one in the app and enter its transfer code on the new one.</p></details>
-      <details><summary>Is it a subscription?</summary><p>No. One payment per device, once. No accounts, no ads, no recurring charges.</p></details>
-      <details><summary>Where are my documents stored?</summary><p>On your device. Beam Books reads your local files and remembers your reading position — nothing is uploaded. The only thing it sends is its licence check, described in the <a href="../privacy.html">privacy policy</a>.</p></details>
-      <details><summary>I bought Glide. What now?</summary><p>Glide is now Beam Books. It installs as a new app. Reply to your Glide receipt email with the device code Beam Books shows, and we'll unlock that device for free.</p></details>
+      <details class="acc"><summary>What files does Beam Books open?</summary><p>PDF, EPUB, comic archives (.cbz and .cbr) and plain-text .txt files. PDFs get the full reader: tabs, layouts, search, bookmarks and night mode. EPUB books reflow to your screen with adjustable text size. Comics open as pages or two-page spreads, right to left for manga. Text files open in their own reading view.</p></details>
+      <details class="acc"><summary>Which devices are supported?</summary><p>64-bit Android phones, tablets and foldable or dual-screen devices running Android 7.0 or newer.</p></details>
+      <details class="acc"><summary>How do the trial and the purchase work?</summary><p>The 7-day trial starts the first time Beam Books goes online. To buy, tap Unlock in the app and pay €3.99 on the page it opens. The device unlocks within seconds and keeps working offline from then on.</p></details>
+      <details class="acc"><summary>Can I move it to a new device?</summary><p>Yes. Release the old device in the app, then enter its transfer code on the new one.</p></details>
+      <details class="acc"><summary>Is it a subscription?</summary><p>No. One payment per device, once. No account, no ads, no recurring charges.</p></details>
+      <details class="acc"><summary>Where are my documents stored?</summary><p>On your device. Beam Books reads your local files and remembers your reading position; nothing is uploaded. The only thing it sends is its licence check, described in the <a href="../privacy.html">privacy policy</a>.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ CTA BANNER ============ -->
-<section class="feature">
+<section class="closer" id="price">
   <div class="wrap">
-    <div class="cta-banner">
-      <h2>Open a dozen documents. Land on the right page. Every time.</h2>
-      <p>Your PDFs, books and comics in one reader, built for today's devices.</p>
-      <a class="btn btn-primary btn-lg" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
+    <div class="price">
+      <span class="eyebrow">Try first · pay once</span>
+      <h2>Free for 7 days. Then €3.99, once.</h2>
+      <p>Try every feature free for 7 days, no card needed. Then one payment unlocks Beam Books on your device for good, offline included. No subscription.</p>
+      <ul class="incl">
+        <li><b>Every feature</b>Nothing held back</li>
+        <li><b>No subscription</b>One payment per device</li>
+        <li><b>Works offline</b>Once unlocked</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
+        <a class="btn-ghost" href="#install">How to install</a>
+      </div>
+      <div class="cta-note">One payment per device · Buy from inside the app: tap Unlock · Secure checkout by Stripe · <a href="../terms.html">Terms</a></div>
     </div>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top">
-          <img class="logo" src="assets/icons/app_icon_2_dark_color.jpg" alt="Beam Books app icon" width="34" height="34" />
-          Beam Books
-        </a>
-        <p>A fast, focused reader for PDFs, EPUB books, comics and text files — built for phones, tablets and foldables.</p>
-      </div>
-      <div class="foot-links">
-        <div class="foot-col">
-          <h4>Product</h4>
-          <a href="#library">Library</a>
-          <a href="#reading">Reading</a>
-          <a href="#navigate">Navigate</a>
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
-        </div>
-        <div class="foot-col">
-          <h4>Get Beam Books</h4>
-          <a href="https://get.streamwithbeam.com/books">Download — free trial</a>
-        </div>
-        <div class="foot-col">
-          <h4>More apps</h4>
-          <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog</a>
-          <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain</a>
-          <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang</a>
-          <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye</a>
-          <a href="../">Beam</a>
-        </div>
-        <div class="foot-col">
-          <h4>Legal</h4>
-          <a href="../privacy.html">Privacy</a>
-          <a href="../terms.html">Terms</a>
-        </div>
-      </div>
+    <a href="../index.html" class="brand"><span class="mark"><svg viewBox="0 0 100 100"><polygon points="35,25 78,50 35,75" fill="#7EA6FF"/></svg></span>Beam</a>
+    <div class="fnav">
+      <a href="../tv.html">Beam TV</a>
+      <a href="../mobile.html">Mobile</a>
+      <a href="../receiver.html">Receiver</a>
+      <a href="../setup.html">Setup</a>
+      <a href="./">Beam Books</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../privacy.html">Privacy</a>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 JK-Hosting · Beam Books 1.2.0</span>
-      <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · PDF · EPUB · Comics</span>
-    </div>
+    <div class="disc">Screens shown are screenshots of the app on an Android phone, taken before it was renamed from Glide; the documents in them are examples.</div>
+    <div class="copy">© 2026 Beam · Beam Books: your PDFs, books and comics on Android</div>
   </div>
 </footer>
 
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<script src="../site.js"></script>
 </body>
 </html>
