@@ -74,10 +74,18 @@
     <p>Beam Books stores reading positions, bookmarks, per-file layout and
     reading settings, and library metadata <strong>locally on your
     device</strong>. Comics are unpacked into the app&rsquo;s own cache on the
-    device so they open quickly. Beam Books reads only the local files you open
-    and uploads nothing. Its only network requests are its licence check and,
-    if the licence server can&rsquo;t be reached on an unlocked device, a brief
-    request to Mega to see whether the internet is working.</p>
+    device so they open quickly. Beam Books reads the files you open and
+    uploads nothing.</p>
+    <p>If you connect your own <strong>MEGA S4</strong> bucket, Beam Books talks
+    to Mega directly to list your folders and read the files you open or save.
+    Requests are signed on the device: the secret key never leaves it, and both
+    keys are stored encrypted with the Android Keystore. Folder listings and
+    streamed files are cached on the device and deleted when you disconnect.
+    JK-Hosting never sees your keys, your bucket or your files.</p>
+    <p>Apart from Mega requests you make, its only network requests are its
+    licence check and, if the licence server can&rsquo;t be reached on an
+    unlocked device, a brief request to Mega to see whether the internet is
+    working.</p>
 
     <h2>Licence check (Beam and Beam Books)</h2>
     <p>To run the 7-day trial and keep a purchase tied to one device, the app
