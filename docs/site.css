@@ -242,6 +242,14 @@ html.has-subnav{scroll-padding-top:132px}
 .subnav a.on{color:#0b0d12; background:var(--accent); border-color:var(--accent)}
 
 /* page hero (product pages) */
+.product-id { display: flex; align-items: center; gap: 12px }
+.product-id img { width: 46px; height: 46px; border-radius: 11px }
+.phero .product-id + h1 { margin-top: 24px }
+@media (max-width: 640px) {
+  .product-id img { width: 36px; height: 36px }
+  .product-id .eyebrow { font-size: .67rem }
+  .phero .product-id + h1 { margin-top: 17px }
+}
 .phero{padding:56px 0 28px}
 .phero h1{font-size:clamp(2.1rem,4.6vw,3.1rem); font-weight:800; letter-spacing:-.02em; margin:14px 0}
 .phero h1 .accent{background:linear-gradient(120deg,var(--accent),var(--accent-bright)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}

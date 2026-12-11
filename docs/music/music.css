@@ -9,8 +9,6 @@ nav .wrap { gap: 18px }
 .product-hero { padding: clamp(40px,6vw,80px) 0 42px }
 .hero-layout { display: grid; grid-template-columns: 1.06fr 1fr; gap: 36px; align-items: center }
 .hero-copy { min-width: 0 }
-.product-id { display: flex; align-items: center; gap: 12px }
-.product-id img { width: 46px; height: 46px; border-radius: 11px }
 .product-hero h1 { font-size: clamp(3rem,5.25vw,4.7rem); letter-spacing: -.065em; line-height: 1.03; margin: 24px 0 20px }
 .product-hero h1 .accent { display: block }
 .product-hero p.lead { font-size: 1.075rem; max-width: 46ch }
@@ -79,8 +77,6 @@ code { font-size: .92em; overflow-wrap: anywhere }
   .cover-stage { width: min(100%, 410px); justify-self: center }
   .product-hero { padding: 30px 0 24px }
   .product-hero h1 { margin: 17px 0; font-size: clamp(2.7rem,11vw,3.7rem) }
-  .product-id img { width: 36px; height: 36px }
-  .product-id .eyebrow { font-size: .67rem }
   .phone { border-radius: 20px; padding: 4px }
   .phone img { border-radius: 15px }
   .guide-section dl > div { display: block }
