@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="has-subnav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Beam Music — Feature guide</title>
+  <meta name="description" content="The Beam Music guide to hi-res playback, USB DACs, Sonos copies, daily mixes, offline storage, playlists and library sync.">
+  <link rel="canonical" href="https://streamwithbeam.com/music/features.html">
+  <link rel="icon" type="image/svg+xml" href="assets/beam-music.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="music.css">
+  <script defer src="../site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<div class="appbar">
+  <span class="lbl">More apps</span>
+  <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog ↗</a>
+  <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain ↗</a>
+  <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang ↗</a>
+  <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye ↗</a>
+</div>
+<nav aria-label="Beam family">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M35 25 78 50 35 75Z" fill="#7ea6ff"/></svg></span>Beam</a>
+    <div class="navlinks" id="navlinks">
+      <a href="../tv.html">Beam TV</a>
+      <a href="../mobile.html">Mobile</a>
+      <a href="../receiver.html">Receiver</a>
+      <a href="../setup.html">Setup</a>
+      <a href="../books/">Beam Books</a>
+      <a href="./">Beam Music</a>
+      <a class="menu-cta" href="download/">Download page</a>
+    </div>
+    <a class="btn small nav-cta" href="download/">Download page</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<main id="content">
+<header class="phero guide-head"><div class="wrap">
+  <a class="back-link" href="./">← Beam Music</a>
+  <h1>Feature guide</h1>
+  <p class="lead">From the files in your bucket to the samples reaching your DAC, here’s how Beam Music handles your collection.</p>
+</div></header>
+<div class="subnav" role="navigation" aria-label="Feature groups"><div class="wrap">
+  <a href="#storage">Setup</a>
+  <a href="#library">Library</a>
+  <a href="#mixes">Mixes</a>
+  <a href="#player">Player</a>
+  <a href="#audio">Hi-res &amp; DACs</a>
+  <a href="#sonos">Sonos</a>
+  <a href="#offline">Offline</a>
+  <a href="#sync">Sync &amp; privacy</a>
+</div></div>
+<section class="guide-section" id="storage">
+  <div class="wrap">
+    <span class="eyebrow">Storage and setup</span><h2>From a bucket to a library</h2>
+    <p class="intro">Beam streams the music you store in MEGA S4 or a compatible S3 bucket. Android 8.0 is the minimum app version.</p>
+    <dl>
+      <div><dt>Connect</dt><dd>In Settings → MEGA S4, enter the endpoint, bucket, signing region, access key and secret key. Test the connection and save. Use your S4 bucket credentials here, separate from a MEGA Drive login.</dd></div>
+      <div><dt>Permissions</dt><dd>Read access is enough to scan, browse, play, download and use existing shared data. To upload sync records or create Sonos copies, the key also needs write access to the relevant folders.</dd></div>
+      <div><dt>Scanning</dt><dd>Beam lists the bucket and reads tags with byte-range requests. Incremental scans revisit changed files and remove entries for files you’ve removed. Settings offers Scan for changes and Full rescan.</dd></div>
+      <div><dt>File types</dt><dd>FLAC, ALAC, AAC, MP3 and PCM WAV are supported, including supported audio in MP4/M4A containers. Beam reads track and disc numbers, album artist, year, genre and MusicBrainz IDs. Multi-disc albums stay together and compilations can be grouped under Various Artists.</dd></div>
+      <div><dt>Storage layout</dt><dd>Keep any folder layout you like. For example, an artist folder can hold an album folder with numbered tracks and a <code>cover.jpg</code>. Better tags give Beam more to match.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section alt-band" id="library">
+  <div class="wrap">
+    <span class="eyebrow">Browsing and artwork</span><h2>A library you can look through</h2>
+    <p class="intro">Move between Home, Artists, Albums, Library and Search. The phone’s dock combines navigation with a mini player when a track is loaded.</p>
+    <dl>
+      <div><dt>Home and listening stats</dt><dd>Jump back in, Album of the day, Artist spotlight, Forgotten favourites, Deep cuts, Through the decades and New arrivals draw from your shelves. Your week shows listening time, a daily chart, streak, hi-res share and top artist. Offline, Home narrows to available music.</dd></div>
+      <div><dt>Albums and artists</dt><dd>Switch between covers and lists. Sort the album library by artist, title, year or date added. Detail pages offer Play and Shuffle beneath the artwork. Artist pages gather albums, appearances, top songs and a biography when available. Long-press a wide artist image to adjust its framing.</dd></div>
+      <div><dt>Folders, genres and search</dt><dd>Library opens on Playlists and also includes Tracks, Genres, Folders, Favourites and Recent. Search across artists, albums, songs, genres, folders and playlists. From a track’s menu, choose Go to album, Go to artist or Open folder to see what’s next to it in your collection.</dd></div>
+      <div><dt>Playlists and favourites</dt><dd>Create, rename, delete and reorder playlists. Add individual tracks or collections, rearrange entries, or save the queue as a playlist. If a song is already there, choose Skip duplicates to add only new entries or Add all to keep repeats. Favourite a track from Now Playing.</dd></div>
+      <div><dt>Cover sources</dt><dd>Beam tries embedded artwork, then image files such as <code>cover</code>, <code>folder</code> or <code>front</code>, then Cover Art Archive using MusicBrainz identifiers or a release search. Refresh artwork in Settings to repeat web lookups.</dd></div>
+      <div><dt>Artist information</dt><dd>MusicBrainz and Wikidata help fill missing years and genres. Wikipedia supplies biographies. Optional personal fanart.tv and Last.fm keys add artist photos, extra genres, biography fallbacks and top songs matched to tracks you actually own.</dd></div>
+      <div><dt>Appearance and larger screens</dt><dd>Choose System, Light, Grey or true-black Dark, and optionally tint controls from the current artwork. Tablets, foldables and landscape layouts can use a navigation rail, wider cover grids and two-pane detail, player and Settings layouts.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section" id="mixes">
+  <div class="wrap">
+    <span class="eyebrow">Mixes and discovery</span><h2>A different way to play what you own</h2>
+    <p class="intro">Beam uses your library and listening history to assemble mixes on the phone. The day’s selections stay consistent when you reopen the app.</p>
+    <dl>
+      <div><dt>Daily mixes</dt><dd>Up to six mixes group artists by sound. Two artist mixes explore individual catalogues. My Daily Discovery surfaces unplayed songs and My New Arrivals highlights recent additions.</dd></div>
+      <div><dt>Keep a mix</dt><dd>Open the mix’s menu and choose Save as new playlist. Beam suggests a name with today’s date and saves the tracks in order. You can also add the mix to an existing playlist, play it next, append it to the queue or download its tracks for a journey.</dd></div>
+      <div><dt>Mood and genre</dt><dd>Once Beam has measured enough tracks, Home gives Run a spot near the front in the morning, Focus in the afternoon and Wind down in the evening. Calm, Upbeat, Intense and Melancholy offer more moods. Genre and decade shelves provide another route into the library.</dd></div>
+      <div><dt>More like this and Autoplay</dt><dd>Start similar songs from a track’s menu or the sparkle on Now Playing. With Autoplay enabled, similar songs join the end of the phone’s queue.</dd></div>
+      <div><dt>How matching works</dt><dd>Beam considers genres, era, favourites, skips, completed plays and artists you listen to together. When measurements exist it can also match tempo, energy, key and sound, then order tracks to ease transitions.</dd></div>
+      <div><dt>Analyse library</dt><dd>Off by default. Run it immediately or let it work in the background while charging. It samples three short portions per song, prefers a local download or cached file, and pauses for phone playback. Settings shows progress, unreadable files and retry controls.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section alt-band" id="player">
+  <div class="wrap">
+    <span class="eyebrow">Playback</span><h2>From the first note to the next track</h2>
+    <p class="intro">Now Playing shows the source format and, when available, the output Beam opened. Swipe up from the mini player for full controls.</p>
+    <dl>
+      <div><dt>Gapless and formats</dt><dd>Lossless FLAC, ALAC and WAV can play sample-exact across track boundaries. MP3 and AAC use encoder-delay and padding information where available. Dolby metadata can appear as Atmos, DD+ or DD badges on tagged tracks.</dd></div>
+      <div><dt>Transport and queue</dt><dd>Play next, append, remove or drag tracks into order, including while shuffled. Shuffle starts with the current track. Repeat one or all, save the queue to a playlist, and resume the saved queue and position after a restart.</dd></div>
+      <div><dt>Waveform and quality</dt><dd>Seek by tapping or dragging the measured waveform. Beam builds it during playback or from a local copy and remembers it for offline use. The quality panel shows the file’s depth, sample rate, channels and bitrate when known.</dd></div>
+      <div><dt>Background controls</dt><dd>Control playback from the lock screen, notification, Bluetooth buttons or Android media controls. A sleep timer can fade out after a number of minutes or stop at the end of the track.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section" id="audio">
+  <div class="wrap">
+    <span class="eyebrow">Hi-res and USB DACs</span><h2>Choose the path to your headphones</h2>
+    <p class="intro">A 24-bit / 96 kHz file describes the recording. The path to your headphones depends on the phone, Android version and connected hardware. Check Now Playing and Settings → Audio output to see what Beam opened.</p>
+    <dl>
+      <div><dt>Standard Android output</dt><dd>Beam’s float PCM path preserves 24-bit source precision. Up to 192 kHz Beam adds no sample-rate conversion of its own on the normal playback path. Android or a Bluetooth device can still mix, encode or resample at its chosen rate.</dd></div>
+      <div><dt>Hi-Res Direct</dt><dd>An optional 24-bit direct path for the built-in speaker and wired headphones on compatible arm64 devices running Android 14+. Beam checks whether the device accepted direct output at the requested rate. Unsupported combinations fall back to the system path.</dd></div>
+      <div><dt>USB DAC at the file’s rate</dt><dd>On Android 14+, Beam asks Android’s USB mixer for a configuration at the track’s rate, typically 44.1–192 kHz, preferring float PCM where available. Android remains responsible for USB output in this mode.</dd></div>
+      <div><dt>Beam’s own USB DAC driver</dt><dd>The experimental “Beam’s USB DAC driver” takes control of compatible UAC1 or UAC2 playback devices after Android grants USB access. It sets the DAC clock and streams PCM directly. Full-rate playback can be bit-perfect when the DAC supports the file’s format, including 352.8/384 kHz or higher on capable hardware.</dd></div>
+      <div><dt>Volume and background use</dt><dd>With Beam’s USB driver, use the DAC’s volume. The phone buttons can control DACs that advertise USB hardware volume. Android focus ducking and the sleep-timer fade can still lower the samples. Allow unrestricted battery use for sustained background USB playback.</dd></div>
+      <div><dt>Very high rates and fallback</dt><dd>Beam first tries supported native output where available. When it cannot open the source rate, the high-rate fallback halves by exact factors. For example, 352.8 kHz becomes 176.4 kHz and 384 kHz becomes 192 kHz. A display of the source rate alone does not establish native output.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section alt-band" id="sonos">
+  <div class="wrap">
+    <span class="eyebrow">Sonos</span><h2>Original, live conversion or saved copy</h2>
+    <p class="intro">Tap Play on in Now Playing to choose This phone, a Sonos S2 room, or a group on the same Wi-Fi. The queue, position and play state move with you.</p>
+    <dl>
+      <div><dt>Direct playback</dt><dd>For compatible files, the speaker fetches the original with a time-limited, read-only S4 link. The Sonos queue can continue with the phone locked or away. Beam sends a window of up to 300 tracks for each play.</dd></div>
+      <div><dt>Rooms and controls</dt><dd>Play, pause, seek, skip, shuffle, repeat and edit the queue. Adjust group volume or each room individually, add or remove rooms, or use the phone’s volume keys. The sleep timer can pause Sonos. If automatic discovery misses a speaker, add it by IP.</dd></div>
+      <div><dt>Convert through this phone</dt><dd>When Sonos cannot accept an eligible FLAC, ALAC or WAV original, Beam can serve a 24-bit FLAC stream on the local network. Common rates in the 44.1 kHz family step down to 44.1 kHz, and the 48 kHz family to 48 kHz. During live conversion, keep the phone on the speakers’ Wi-Fi.</dd></div>
+      <div><dt>Use Sonos copies</dt><dd>Enable this switch to use matching files in the bucket’s <code>Sonos/</code> folder. Copies mirror the original paths, for example <code>Sonos/Artist/Album/01 - Track.flac</code>. Scan after adding copies manually. A green dot on the track’s quality badge marks a copy. Sonos streams the copy directly, while phones and DACs play the original.</dd></div>
+      <div><dt>Make Sonos copies</dt><dd>With a writable key, enable this separately to save a compressed 24-bit FLAC after a track plays through live conversion. You can also request copies from a track, album or playlist menu. Background work can resume interrupted uploads and wait for Wi-Fi. Beam refreshes its own copies when the source changes and preserves copies you provided.</dd></div>
+      <div><dt>Which files qualify?</dt><dd>Sonos accepts compatible FLAC, ALAC, AAC and MP3 within the speaker’s limits and WAV up to 16-bit. Beam’s live converter handles eligible FLAC, ALAC and WAV through 32-bit, with sample rates that can be reduced to the supported range. Beam explains unsupported items.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section" id="offline">
+  <div class="wrap">
+    <span class="eyebrow">Downloads and storage</span><h2>What plays when the signal drops</h2>
+    <p class="intro">Playback looks for a download first, then the playback cache, then the bucket.</p>
+    <dl>
+      <div><dt>Keep music offline</dt><dd>Download a track, album, artist, genre, mix or playlist from its menu. Downloads stay in app storage until removed. The Downloaded filter on Albums, Artists and Library includes both downloads and fully cached tracks. The small mark beside a track’s duration identifies an explicit download.</dd></div>
+      <div><dt>Discovery without a connection</dt><dd>Offline, Home and Made for you draw from tracks available on the phone. Start a mix or use More like this on a downloaded favourite to find something else you can play on the journey.</dd></div>
+      <div><dt>Manage transfers</dt><dd>Settings → Downloads groups completed files by album, shows storage use and progress, and lets you cancel, retry or remove downloads. Background notifications show ongoing transfers. Unfinished downloads can resume when the app reopens.</dd></div>
+      <div><dt>Cache and prefetch</dt><dd>Set a playback cache from 128 MB to 8 GB. Clearing it preserves explicit downloads. With Fetch the next track ahead enabled, Beam can cache the following track about 20 seconds into the current one and prepare its waveform.</dd></div>
+      <div><dt>Wi-Fi only</dt><dd>On by default for background transfers such as downloads, artwork, analysis, fetch-ahead, library data sync and Sonos copies. Music you choose to stream can use mobile data. Personal sync records, including playlist changes and playback position, can also sync on mobile.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="guide-section alt-band" id="sync">
+  <div class="wrap">
+    <span class="eyebrow">Sync and privacy</span><h2>Carry your library between devices</h2>
+    <p class="intro">Sync with MEGA shares changes through the storage you control. Beam Music has no separate account, analytics, ads or tracking.</p>
+    <dl>
+      <div><dt>What syncs</dt><dd>Playlists and their order, favourites, listening history, artist framing, the queue, playback position and daily mixes. Beam also shares tags, artwork, artist information, waveforms and sound measurements, so a new device can reuse earlier work.</dd></div>
+      <div><dt>Changes on two phones</dt><dd>Each device keeps its own records under <code>.beam/</code>. Playlist edits merge song by song. An idle device can pick up a newer queue and position from another phone. Active phone or Sonos playback keeps its queue.</dd></div>
+      <div><dt>Read-only devices</dt><dd>A phone with a read-only key can consume what other devices have uploaded. A writable key lets it add its own changes. Beam stores its sync data in <code>.beam/</code> and generated speaker files in <code>Sonos/</code>.</dd></div>
+      <div><dt>Credentials and diagnostics</dt><dd>The bucket secret is protected with the Android Keystore. Metadata lookups contact their respective providers. Crash details stay on the phone and can be copied from Settings → About if you choose to share them.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-row"><a href="./" class="brand"><img src="assets/beam-music.svg" width="30" height="30" alt="">Beam Music</a><a href="features.html">Feature guide</a><a href="download/">Download page</a><a href="../books/">Beam Books</a><a href="#top">Back to top ↑</a></div>
+    <p class="footnote">Screen illustrations follow the Beam Music Android layouts. The musicians, album sleeves and listening data shown are fictional.</p>
+  </div>
+</footer>
+</body>
+</html>
