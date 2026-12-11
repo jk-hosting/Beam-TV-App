@@ -5,7 +5,7 @@
 .appbar .lbl { margin-right: 3px }
 .brand .mark svg { width: 18px; height: 18px }
 nav .wrap { gap: 18px }
-.navlinks { gap: clamp(12px, 1.7vw, 24px) }
+.navlinks { --link-gap: clamp(12px, 1.7vw, 24px) }
 .product-hero { padding: clamp(40px,6vw,80px) 0 42px }
 .hero-layout { display: grid; grid-template-columns: 1.06fr 1fr; gap: 36px; align-items: center }
 .hero-copy { min-width: 0 }
