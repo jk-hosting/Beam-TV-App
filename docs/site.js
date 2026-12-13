@@ -3,15 +3,45 @@
   var nav = document.querySelector("nav");
   var btn = document.querySelector(".menu-btn");
   if (nav && btn) {
+    var guides = nav.querySelector(".setup-guides");
+    var productLinks = nav.querySelector(".navlinks");
     var setOpen = function (open) {
       nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     };
-    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
-    nav.querySelectorAll(".navlinks a").forEach(function (a) {
-      a.addEventListener("click", function () { setOpen(false); });
+    btn.addEventListener("click", function (event) {
+      var opening = !nav.classList.contains("open");
+      if (guides) guides.open = false;
+      setOpen(opening);
+      if (opening && event.detail === 0) productLinks.querySelector("a").focus();
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    if (guides) {
+      guides.addEventListener("toggle", function () {
+        if (guides.open) setOpen(false);
+      });
+    }
+    var dismissOutside = function (event) {
+      if (guides && guides.open && !guides.contains(event.target)) guides.open = false;
+      if (nav.classList.contains("open") && !productLinks.contains(event.target) && !btn.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("click", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        setOpen(false);
+        if (guides) guides.open = false;
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (guides && guides.open) {
+        guides.open = false;
+        guides.querySelector("summary").focus();
+      } else if (nav.classList.contains("open")) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
   }
 
   document.querySelectorAll(".gallery").forEach(function (g) {
