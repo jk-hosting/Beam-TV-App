@@ -67,25 +67,69 @@
   });
 
   var sub = document.querySelector(".subnav");
-  if (sub && "IntersectionObserver" in window) {
+  if (sub) {
     var bar = sub.querySelector(".wrap");
-    var links = Array.prototype.slice.call(sub.querySelectorAll('a[href^="#"]'));
-    var byId = {};
-    links.forEach(function (a) {
-      var el = document.getElementById(a.getAttribute("href").slice(1));
-      if (el) byId[el.id] = a;
+    var sections = [];
+    bar.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var target = document.getElementById(link.hash.slice(1));
+      if (target) sections.push({ link: link, target: target });
     });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var a = byId[e.target.id];
-        links.forEach(function (l) { l.classList.toggle("on", l === a); });
-        if (a.offsetLeft < bar.scrollLeft || a.offsetLeft + a.offsetWidth > bar.scrollLeft + bar.clientWidth) {
-          bar.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
-        }
+
+    var active = -1;
+    var lastY = window.scrollY;
+    var pending = false;
+    var updateSection = function () {
+      pending = false;
+      if (!sections.length) return;
+      // Use the section just below the sticky bar, even after a jump over several sections.
+      var edge = sub.getBoundingClientRect().bottom;
+      var atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      var index = 0;
+      for (var i = 0; i < sections.length; i++) {
+        var y = sections[i].target.getBoundingClientRect().top;
+        if (y > edge + 24 && !atEnd) break;
+        index = i;
+        // On tall screens two final shortcuts may land at the same scroll position.
+        if (atEnd && y >= edge && sections[i].link.hash === location.hash) break;
+      }
+      var returning = window.scrollY < lastY || window.scrollY <= 0;
+      lastY = window.scrollY;
+      if (index === active) {
+        // Leave horizontal swipes alone until the reader scrolls back up.
+        if (index === 0 && returning && bar.scrollLeft) bar.scrollLeft = 0;
+        return;
+      }
+
+      active = index;
+      var link = sections[index].link;
+      sections.forEach(function (section) {
+        section.link.classList.toggle("on", section.link === link);
+        if (section.link === link) section.link.setAttribute("aria-current", "location");
+        else section.link.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    Object.keys(byId).forEach(function (id) { io.observe(document.getElementById(id)); });
+      if (index === 0) {
+        bar.scrollLeft = 0;
+        return;
+      }
+
+      // Compare both rectangles in viewport coordinates. The bar may be centred.
+      var bounds = bar.getBoundingClientRect();
+      var rect = link.getBoundingClientRect();
+      var shift = Math.min(0, rect.left - bounds.left - 16) + Math.max(0, rect.right - bounds.right + 16);
+      bar.scrollBy({ left: shift, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    var scheduleSection = function () {
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(updateSection);
+      }
+    };
+    window.addEventListener("scroll", scheduleSection, { passive: true });
+    window.addEventListener("resize", function () { active = -1; scheduleSection(); });
+    window.addEventListener("pageshow", scheduleSection);
+    window.addEventListener("hashchange", scheduleSection);
+    document.addEventListener("toggle", scheduleSection, true);
+    scheduleSection();
   }
 
   // A link to a collapsed setup section (#mega, #receiver, ...) opens it.
