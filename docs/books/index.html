@@ -58,6 +58,38 @@
   .bshots figure{margin:0; flex:0 1 225px; min-width:0}
   .bshots.one figure{flex-basis:255px}
   .bshots figure+figure{margin-top:40px}
+  /* Keep the app links on stable rows while the web fonts load. */
+  .appbar{font-family:system-ui,sans-serif}
+  @media(max-width:680px){
+    .appbar{display:grid; grid-template-columns:auto repeat(2,minmax(0,132px)); gap:6px 8px; padding:9px 12px}
+    .appbar .lbl{grid-row:span 2}
+    .appbar a{justify-content:center; padding:5px 3px; font-size:clamp(.7rem,3.2vw,.82rem)}
+  }
+  /* Landscape previews alongside the phone controls. */
+  .device-tour{margin-top:24px}
+  .device-tour .txt{display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:56px}
+  .device-tour .sub{margin-top:0}
+  .device-tour h2{font-size:clamp(1.7rem,3vw,2.25rem); letter-spacing:-.03em; margin:12px 0}
+  .devices{display:grid; grid-template-columns:1fr 1fr 2.8fr; align-items:start; gap:22px; margin:42px auto 0}
+  #layouts .devices{grid-template-columns:1fr 2.8fr; max-width:860px}
+  .devices figure{margin:0; min-width:0}
+  .tablet{display:block; padding:9px; border:1px solid var(--line); background:#05060a; border-radius:24px; box-shadow:0 20px 50px #0007}
+  .tablet img{width:100%; height:auto; border-radius:15px}
+  .tablet:hover,.tablet:focus-visible{border-color:var(--accent)}
+  @media(max-width:900px){
+    .device-tour .txt{grid-template-columns:1fr; gap:8px}
+    .devices{gap:16px}
+  }
+  @media(max-width:760px){
+    #library .devices{grid-template-columns:repeat(2,minmax(0,225px)); justify-content:center; row-gap:26px}
+    #library .landscape{grid-column:1/-1}
+    .tablet{padding:5px; border-radius:17px}
+    .tablet img{border-radius:11px}
+  }
+  @media(max-width:560px){
+    #layouts .devices{grid-template-columns:1fr; gap:26px}
+    #layouts .devices figure:first-child{width:min(190px,60%); justify-self:center}
+  }
   .faq{display:grid; gap:12px; margin-top:28px}
   .faq details{background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:0 18px; transition:border-color .2s}
   .faq details[open]{border-color:var(--line)}
@@ -113,8 +145,8 @@
       </div>
     </div>
     <figure class="book-preview">
-      <div class="book-cover"><img src="assets/art/wild-north.webp?v=2" width="800" height="1200" alt="Wild North by Eira Vellskern, a red fox beneath a golden moon"></div>
-      <a class="phone" href="assets/screens/reading.webp" aria-label="Open full-size reader preview"><img src="assets/screens/reading.webp" width="1236" height="2745" alt="Beam Books open to A trail in the snow, page 42 of Wild North" fetchpriority="high"></a>
+      <div class="book-cover"><img src="assets/previews/wild-north-540.webp" srcset="assets/previews/wild-north-320.webp 320w, assets/previews/wild-north-540.webp 540w" sizes="(max-width: 488px) 55vw, (max-width: 900px) 242px, (max-width: 1120px) 25vw, 271px" fetchpriority="high" width="800" height="1200" alt="Wild North by Eira Vellskern, a red fox beneath a golden moon"></div>
+      <a class="phone" href="assets/screens/reading.webp" aria-label="Open full-size reader preview"><img src="assets/previews/reading-540.webp" srcset="assets/previews/reading-320.webp 320w, assets/previews/reading-540.webp 540w" sizes="(max-width: 488px) 40vw, (max-width: 900px) 164px, (max-width: 1120px) 18vw, 185px" width="1236" height="2745" alt="Beam Books open to A trail in the snow, page 42 of Wild North"></a>
     </figure>
   </div>
 </header>
@@ -137,11 +169,13 @@
 
 <section id="library">
   <div class="wrap">
-    <div class="split">
+    <div class="device-tour">
       <div class="txt">
-        <span class="eyebrow">Library</span>
-        <h2>Every document you own, one tap away</h2>
-        <p class="muted">Jump back in with Continue reading, browse the Recently read shelf or switch from covers to a compact list. Beam Books remembers your preferred view.</p>
+        <div>
+          <span class="eyebrow">Library</span>
+          <h2>Every document you own, one tap away</h2>
+          <p class="muted">Jump back in with Continue reading, browse the Recently read shelf or switch from covers to a compact list. Beam Books remembers your preferred view.</p>
+        </div>
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Tabs.</b> Open several documents and switch between them like browser tabs.</span></div>
           <div class="item"><span class="dot"></span><span><b>Pinned.</b> Keep the important ones at the top of the library.</span></div>
@@ -149,9 +183,16 @@
           <div class="item"><span class="dot"></span><span><b>Progress on every file.</b> Check the progress bar on a cover or see page counts and file sizes in list view.</span></div>
         </div>
       </div>
-      <div class="bshots">
-        <figure><a class="phone" href="assets/screens/library.webp?v=2" aria-label="Open full-size Library preview"><img src="assets/screens/library.webp?v=2" width="1236" height="2745" alt="Wild North at 33% above the recently read shelf and pinned books" loading="lazy"></a><figcaption>Pinned files and progress</figcaption></figure>
-        <figure><a class="phone" href="assets/screens/toolbar-menu.webp" aria-label="Open full-size Toolbar menu preview"><img src="assets/screens/toolbar-menu.webp" width="1236" height="2745" alt="Reading tools open above three document tabs" loading="lazy"></a><figcaption>Document tabs and reading tools</figcaption></figure>
+      <div class="devices">
+        <figure><a class="phone" href="assets/screens/library.webp?v=2" aria-label="Open full-size Library preview"><img src="assets/previews/library-540.webp" srcset="assets/previews/library-320.webp 320w, assets/previews/library-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Wild North at 33% above the recently read shelf and pinned books" loading="lazy"></a><figcaption>Pinned files and progress</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/toolbar-menu.webp" aria-label="Open full-size Toolbar menu preview"><img src="assets/previews/toolbar-menu-540.webp" srcset="assets/previews/toolbar-menu-320.webp 320w, assets/previews/toolbar-menu-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Reading tools open above three document tabs" loading="lazy"></a><figcaption>Document tabs and reading tools</figcaption></figure>
+        <figure class="landscape">
+          <a class="tablet" href="assets/screens/tablet-library.webp" aria-label="Open full-size tablet library preview">
+            <img src="assets/previews/tablet-library-640.webp" srcset="assets/previews/tablet-library-640.webp 640w, assets/previews/tablet-library-1024.webp 1024w"
+                 sizes="(max-width: 760px) min(100vw - 60px, 454px), (max-width: 1120px) 54vw, 582px" width="2048" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Beam Books on a tablet with twelve covers arranged in six columns and format filters above">
+          </a>
+          <figcaption>Tablet library with a six-column cover grid</figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -171,8 +212,8 @@
         </div>
       </div>
       <div class="bshots">
-        <figure><a class="phone" href="assets/screens/read-aloud.webp" aria-label="Open full-size preview of sentence highlighting"><img src="assets/screens/read-aloud.webp" width="1236" height="2745" alt="Solaris Bay with a highlighted passage, playback controls and speed set to 1.2×" loading="lazy"></a><figcaption>Sentence highlighting</figcaption></figure>
-        <figure><a class="phone" href="assets/screens/speech-settings.webp" aria-label="Open full-size preview of voice, speed and sleep timer"><img src="assets/screens/speech-settings.webp" width="1236" height="2745" alt="Read aloud settings with Natural reading on and a 30-minute sleep timer" loading="lazy"></a><figcaption>Voice, speed and sleep timer</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/read-aloud.webp" aria-label="Open full-size preview of sentence highlighting"><img src="assets/previews/read-aloud-540.webp" srcset="assets/previews/read-aloud-320.webp 320w, assets/previews/read-aloud-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Solaris Bay with a highlighted passage, playback controls and speed set to 1.2×" loading="lazy"></a><figcaption>Sentence highlighting</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/speech-settings.webp" aria-label="Open full-size preview of voice, speed and sleep timer"><img src="assets/previews/speech-settings-540.webp" srcset="assets/previews/speech-settings-320.webp 320w, assets/previews/speech-settings-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Read aloud settings with Natural reading on and a 30-minute sleep timer" loading="lazy"></a><figcaption>Voice, speed and sleep timer</figcaption></figure>
       </div>
     </div>
   </div>
@@ -192,7 +233,7 @@
         </div>
       </div>
       <div class="bshots one">
-        <figure><a class="phone" href="assets/screens/mega.webp?v=2" aria-label="Open full-size preview of folders and offline copies"><img src="assets/screens/mega.webp?v=2" width="1236" height="2745" alt="Mega tab with folders, cover grid and download check marks on saved books" loading="lazy"></a><figcaption>Folders and offline copies</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/mega.webp?v=2" aria-label="Open full-size preview of folders and offline copies"><img src="assets/previews/mega-540.webp" srcset="assets/previews/mega-320.webp 320w, assets/previews/mega-540.webp 540w" sizes="243px" width="1236" height="2745" alt="Mega tab with folders, cover grid and download check marks on saved books" loading="lazy"></a><figcaption>Folders and offline copies</figcaption></figure>
       </div>
     </div>
   </div>
@@ -212,7 +253,7 @@
         </div>
       </div>
       <div class="bshots one">
-        <figure><a class="phone" href="assets/screens/bookmarks.webp" aria-label="Open full-size Bookmarks preview"><img src="assets/screens/bookmarks.webp" width="1236" height="2745" alt="Five bookmarks saved in Wild North" loading="lazy"></a><figcaption>Bookmarks</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/bookmarks.webp" aria-label="Open full-size Bookmarks preview"><img src="assets/previews/bookmarks-540.webp" srcset="assets/previews/bookmarks-320.webp 320w, assets/previews/bookmarks-540.webp 540w" sizes="243px" width="1236" height="2745" alt="Five bookmarks saved in Wild North" loading="lazy"></a><figcaption>Bookmarks</figcaption></figure>
       </div>
     </div>
   </div>
@@ -232,8 +273,8 @@
         </div>
       </div>
       <div class="bshots">
-        <figure><a class="phone" href="assets/screens/contents.webp" aria-label="Open full-size Table of contents preview"><img src="assets/screens/contents.webp" width="1236" height="2745" alt="Chapters and page numbers in Wild North" loading="lazy"></a><figcaption>Table of contents</figcaption></figure>
-        <figure><a class="phone" href="assets/screens/go-to-page.webp" aria-label="Open full-size Go to page preview"><img src="assets/screens/go-to-page.webp" width="1236" height="2745" alt="Go to page dialog with page 109 entered" loading="lazy"></a><figcaption>Go to page</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/contents.webp" aria-label="Open full-size Table of contents preview"><img src="assets/previews/contents-540.webp" srcset="assets/previews/contents-320.webp 320w, assets/previews/contents-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Chapters and page numbers in Wild North" loading="lazy"></a><figcaption>Table of contents</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/go-to-page.webp" aria-label="Open full-size Go to page preview"><img src="assets/previews/go-to-page-540.webp" srcset="assets/previews/go-to-page-320.webp 320w, assets/previews/go-to-page-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="Go to page dialog with page 109 entered" loading="lazy"></a><figcaption>Go to page</figcaption></figure>
       </div>
     </div>
   </div>
@@ -253,8 +294,8 @@
         </div>
       </div>
       <div class="bshots">
-        <figure><a class="phone" href="assets/screens/layout-day.webp" aria-label="Open full-size Day mode preview"><img src="assets/screens/layout-day.webp" width="1236" height="2745" alt="The long dusk in day mode with black type on a white page" loading="lazy"></a><figcaption>Day</figcaption></figure>
-        <figure><a class="phone" href="assets/screens/layout-night.webp" aria-label="Open full-size Night mode preview"><img src="assets/screens/layout-night.webp" width="1236" height="2745" alt="The same page in night mode with the illustration and text inverted" loading="lazy"></a><figcaption>Night</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/layout-day.webp" aria-label="Open full-size Day mode preview"><img src="assets/previews/layout-day-540.webp" srcset="assets/previews/layout-day-320.webp 320w, assets/previews/layout-day-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="The long dusk in day mode with black type on a white page" loading="lazy"></a><figcaption>Day</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/layout-night.webp" aria-label="Open full-size Night mode preview"><img src="assets/previews/layout-night-540.webp" srcset="assets/previews/layout-night-320.webp 320w, assets/previews/layout-night-540.webp 540w" sizes="(max-width: 490px) calc(50vw - 40px), 213px" width="1236" height="2745" alt="The same page in night mode with the illustration and text inverted" loading="lazy"></a><figcaption>Night</figcaption></figure>
       </div>
     </div>
   </div>
@@ -262,11 +303,13 @@
 
 <section id="layouts">
   <div class="wrap">
-    <div class="split">
+    <div class="device-tour">
       <div class="txt">
-        <span class="eyebrow">Layouts</span>
-        <h2>Single, double or cover</h2>
-        <p class="muted">Choose a layout for each PDF or comic. Beam Books remembers the choice next time you open it.</p>
+        <div>
+          <span class="eyebrow">Layouts</span>
+          <h2>Single, double or cover</h2>
+          <p class="muted">Choose a layout for each PDF or comic. Beam Books remembers the choice next time you open it.</p>
+        </div>
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Single.</b> One page at a time.</span></div>
           <div class="item"><span class="dot"></span><span><b>Double.</b> Two pages side by side.</span></div>
@@ -274,8 +317,15 @@
           <div class="item"><span class="dot"></span><span><b>Out of the way.</b> In landscape on a phone, the tabs and tools share the top bar to give the page more room.</span></div>
         </div>
       </div>
-      <div class="bshots one">
-        <figure><a class="phone" href="assets/screens/layout-picker.webp" aria-label="Open full-size Page layout preview"><img src="assets/screens/layout-picker.webp" width="1236" height="2745" alt="Single, Double and Cover layouts with Double selected" loading="lazy"></a><figcaption>Page layout</figcaption></figure>
+      <div class="devices">
+        <figure><a class="phone" href="assets/screens/layout-picker.webp" aria-label="Open full-size Page layout preview"><img src="assets/previews/layout-picker-540.webp" srcset="assets/previews/layout-picker-320.webp 320w, assets/previews/layout-picker-540.webp 540w" sizes="(max-width: 560px) 190px, (max-width: 920px) 24vw, 210px" width="1236" height="2745" alt="Single, Double and Cover layouts with Double selected" loading="lazy"></a><figcaption>Page layout</figcaption></figure>
+        <figure class="landscape">
+          <a class="tablet" href="assets/screens/tablet-spread.webp" aria-label="Open full-size tablet spread preview">
+            <img src="assets/previews/tablet-spread-640.webp" srcset="assets/previews/tablet-spread-640.webp 640w, assets/previews/tablet-spread-1024.webp 1024w"
+                 sizes="(max-width: 560px) calc(100vw - 60px), (max-width: 920px) 70vw, 598px" width="2048" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="Pages 41 and 42 of Wild North side by side, with a mountain lake and a fox in the snow">
+          </a>
+          <figcaption>Double layout on a tablet</figcaption>
+        </figure>
       </div>
     </div>
   </div>
