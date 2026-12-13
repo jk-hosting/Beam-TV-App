@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="has-subnav">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam Music setup guide — MEGA S4 access keys and playback</title>
+<meta name="description" content="Create MEGA S4 access keys, connect your music bucket to Beam Music on Android, scan your albums and play your first track.">
+<meta name="theme-color" content="#0B0D12">
+<link rel="canonical" href="https://streamwithbeam.com/music/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Set up Beam Music">
+<meta property="og:description" content="Create MEGA S4 access keys, connect your music bucket to Beam Music on Android, scan your albums and play your first track.">
+<meta property="og:url" content="https://streamwithbeam.com/music/setup.html">
+<meta property="og:image" content="https://streamwithbeam.com/music/assets/art/coast-index.webp">
+<link rel="icon" href="assets/beam-music.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2f67fda4">
+<link rel="stylesheet" href="../setup.css?v=f1beda91">
+<script defer src="../site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to setup</a>
+<div class="appbar">
+  <span class="lbl">More apps</span>
+  <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+<nav aria-label="Beam family">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M35 25 78 50 35 75Z" fill="#7ea6ff"/></svg></span>Beam</a>
+    <div class="navlinks" id="navlinks">
+      <a href="../tv.html">Beam TV</a>
+      <a class="tv-companions" href="../mobile.html">Mobile</a>
+      <a href="../receiver.html">Receiver</a>
+      <a href="setup.html" aria-current="page">Setup</a>
+      <a class="product-start" href="./">Beam Music</a>
+      <a class="product-start" href="../books/">Beam Books</a>
+      <a class="menu-cta" href="download/">Download page</a>
+    </div>
+    <a class="btn small nav-cta" href="download/">Download page</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<main id="content">
+<header class="hero">
+  <div class="wrap narrow">
+    <div class="guide-links" role="navigation" aria-label="Setup guides">
+      <span class="eyebrow">Setup guide</span>
+      <span class="products">
+        <a href="../setup.html">Beam TV</a>
+        <a href="setup.html" aria-current="page">Beam Music</a>
+        <a href="../books/setup.html">Beam Books</a>
+      </span>
+    </div>
+    <h1>Set up <span class="accent">Beam Music.</span></h1>
+    <p class="lead">Start with one album. Put it in MEGA S4, create a pair of keys and connect your Android device. Beam Music builds your library from the track tags.</p>
+    <div class="cta-row">
+      <a class="btn" href="#keys">Get MEGA access keys</a>
+      <a class="btn-ghost" href="#connect">I have my keys</a>
+    </div>
+
+    <div class="req">
+      <a class="fcard" href="#install">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Android 8.0+</h3>
+        <p>The public download is coming soon. You can prepare your library now.</p>
+      </a>
+      <a class="fcard" href="#mega">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 18 18H7Z"/></svg></div>
+        <h3>A MEGA S4 bucket</h3>
+        <p>A private place for your albums. A compatible S3 bucket also works.</p>
+      </a>
+      <a class="fcard" href="#keys">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></div>
+        <h3>An S4 key pair</h3>
+        <p>An access key and a secret key. Read-only access is enough to play music.</p>
+      </a>
+    </div>
+
+    <div class="steps" role="navigation" aria-label="MEGA S4 setup steps">
+      <a class="step" href="#mega"><span class="num">1</span><span class="lbl">ADD FILES</span><small class="muted">Upload one album</small></a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="step" href="#keys"><span class="num">2</span><span class="lbl">GET KEYS</span><small class="muted">Create an S4 user</small></a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="step" href="#connect"><span class="num">3</span><span class="lbl">CONNECT</span><small class="muted">Scan and play</small></a>
+    </div>
+  </div>
+</header>
+
+<div class="subnav" role="navigation" aria-label="On this page">
+  <div class="wrap narrow">
+    <a href="#install">Android</a>
+    <a href="#mega">Bucket</a>
+    <a href="#keys">Access keys</a>
+    <a href="#connect">Connect</a>
+    <a href="#play">Scan &amp; play</a>
+    <a href="#extras">Extras</a>
+    <a href="#help">Help</a>
+  </div>
+</div>
+
+<section id="install">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg></span>
+        <h2>Before you start</h2>
+      </summary>
+      <p class="sub-lead">Beam Music runs on Android 8.0 or newer. The <a href="download/">public download</a> is coming soon. You can set up storage and keys before you install the app.</p>
+      <div class="note"><span class="tag">Already using S3?</span> &nbsp;If you have a compatible bucket, its endpoint, signing region and a working key pair, <a href="#connect">go straight to the connection settings</a>.</div>
+      <a class="next" href="#mega">Prepare your music →</a>
+    </details>
+  </div>
+</section>
+
+<section id="mega">
+  <div class="wrap narrow">
+    <details class="acc" open>
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 18 18H7Z"/></svg></span>
+        <h2>Create a MEGA S4 bucket</h2>
+      </summary>
+      <p class="sub-lead">A bucket is where MEGA S4 stores your files. A folder in Cloud drive or a public file link won’t work here.</p>
+      <ol class="steps-list">
+        <li>Sign in to <a href="https://mega.nz/" rel="noreferrer">MEGA on the web</a>, preferably on a computer. Open <b>Object storage</b>. If prompted, check your plan and enable <b>MEGA S4</b>.</li>
+        <li>Select <b>Create bucket</b>. Use <code class="kbd">music</code> to match the app’s default, or use an existing bucket and keep its exact name handy. Leave public access off.</li>
+        <li>Open the bucket and upload one album. For example, put <code class="kbd">01 - Low Water.flac</code> in a folder named <code class="kbd">Coast Index</code>. FLAC, ALAC, MP3, AAC and PCM WAV are supported.</li>
+      </ol>
+      <div class="note"><span class="tag">Example</span> &nbsp;For <code class="kbd">music/Coast Index/01 - Low Water.flac</code>, enter only <code class="kbd">music</code> in the Bucket field.</div>
+      <a class="next" href="#keys">Create your access key →</a>
+    </details>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></span>
+        <h2>Get your access key and secret key</h2>
+      </summary>
+      <p class="sub-lead">Start with a <a href="#mega">private S4 bucket</a>. Then open <a href="https://mega.nz/" rel="noreferrer">MEGA on the web</a> to create a key pair. Your MEGA email, password and recovery key won’t work in Beam Music.</p>
+      <h3 class="subhead">Create a dedicated user in MEGA</h3>
+      <ol class="steps-list">
+        <li>In <b>Object storage → Users</b>, choose <b>Create user</b>. Enter a name such as <code class="kbd">beam-music</code>. Skip groups unless you already have one with the right permissions.</li>
+        <li>To limit access to one bucket, skip <b>Attach policies to user</b> for now. Set permissions on the bucket after creating the user. The built-in <a href="https://github.com/meganz/s4-specs#32-s4-managed-policies"><code class="kbd">S3ReadAccess</code></a> covers <b>all buckets</b>. Choose it only if you intend to grant that access.</li>
+        <li>Review the permissions and finish creating the user. On the confirmation screen, copy the <b>Access key</b> and <b>Secret key</b> together or select <b>Download</b> to save the pair securely. Use the actual key values in the app. The username and key name are just labels.</li>
+      </ol>
+      <h3 class="subhead">Limit access to one bucket</h3>
+      <ol class="steps-list">
+        <li>In <b>Users</b>, choose the new user and select <b>Copy ARN</b>. This identifies the user in a bucket policy. It’s separate from the key pair.</li>
+        <li>Open <b>Bucket settings → Policies</b> for <code class="kbd">music</code> or your chosen bucket. Grant that user’s ARN <code class="kbd">s3:ListBucket</code> on the bucket and <code class="kbd">s3:GetObject</code> on the files inside it. Keep public access off and preserve any existing rules.</li>
+        <li>Check that the user has no broader access through another policy or group. If someone else manages the bucket, give them the user ARN and ask for those two permissions.</li>
+      </ol>
+      <details class="policy">
+        <summary>Show a read-only policy for the <code class="kbd">music</code> bucket</summary>
+        <p>Use this example only for a bucket with no existing policy. In MEGA’s policy editor, replace both copies of <code>USER_ARN</code> with the value from <b>Copy ARN</b>. If your bucket has another name, change <code class="kbd">music</code> in both resource lines. Check the user and bucket before saving.</p>
+        <pre><code>{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": { "AWS": "USER_ARN" },
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::music"
+      },
+      {
+        "Effect": "Allow",
+        "Principal": { "AWS": "USER_ARN" },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::music/*"
+      }
+    ]
+  }</code></pre>
+        <p>The final <code>/*</code> covers the files in the bucket. Never use <code>*</code> in place of the user ARN. If a policy already exists, ask whoever maintains it to add the two permissions to the existing rules.</p>
+      </details>
+      <h3 class="subhead">Need a second key for an existing user?</h3>
+      <ol class="steps-list">
+        <li>If your user already has read access, open <b>Object storage → Keys → Create key</b>. Give the key a name you’ll recognise, such as <code class="kbd">beam-music-phone</code>.</li>
+        <li>Under <b>Assign to user</b>, select your limited <b>Sub-user</b>. Avoid <b>Root user</b>, which has full access. Choose <b>Create key</b> and copy both values from the same pair.</li>
+      </ol>
+      <div class="note warn"><span class="tag">Keep both values private</span> &nbsp;Enter them only in the app. Never send them to support or share a screenshot of them. Store any downloaded key file securely.</div>
+      <a class="next" href="#connect">Enter the keys in Beam Music →</a>
+    </details>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></svg></span>
+        <h2>Connect Beam Music</h2>
+      </summary>
+      <p class="sub-lead">On the Home screen, tap the settings icon. Choose <span class="path">Not set up</span> at the top to open MEGA S4. If you’ve connected before, go to <span class="path">Settings → MEGA S4 → Edit</span>.</p>
+      <dl class="fields">
+        <div><dt>Endpoint</dt><dd><code class="kbd">s3.g.megas4.com</code> is the app’s default. Leave it in place for the global MEGA connection.</dd></div>
+        <div><dt>Bucket</dt><dd><code class="kbd">music</code> or your exact bucket name, without slashes or folder names.</dd></div>
+        <div><dt>Region</dt><dd><code class="kbd">us-east-1</code> is the default signing region for this connection.</dd></div>
+        <div><dt>Access key</dt><dd>Paste the <b>Access key</b> from MEGA.</dd></div>
+        <div><dt>Secret key</dt><dd>Paste the matching <b>Secret key</b>. Keep the exact capitalisation.</dd></div>
+      </dl>
+      <div class="note"><span class="tag">Using a different endpoint?</span> &nbsp;For a regional MEGA endpoint or another S3 service, use the endpoint and matching signing region from your provider. Keep the bucket name in its own field.</div>
+      <ol class="steps-list">
+        <li>Tap <b>Test</b>. A <b>Connected</b> result means the app can list the bucket. If the bucket looks empty, check where you uploaded the album.</li>
+        <li>Tap <b>Save</b>. Beam Music starts the first scan. You can check the saved connection later with <b>Test connection</b>.</li>
+      </ol>
+      <a class="next" href="#play">Check the scan and play a track →</a>
+    </details>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg></span>
+        <h2>Scan and play your first album</h2>
+      </summary>
+      <p class="sub-lead">The first scan reads tags in your audio files. Give it a little time if you have a large collection.</p>
+      <ol class="steps-list">
+        <li>Open <b>Settings → Library</b> to see the track count. When the scan finishes, open <b>Albums</b>, choose an album and tap a track.</li>
+        <li>After uploading more music, tap <b>Settings → Library → Scan for changes</b>. Use <b>Full rescan</b> if you need to read every file’s tags again.</li>
+        <li>To take music offline, download an album on Wi-Fi. Select <b>Downloaded</b> to see what’s ready to play.</li>
+      </ol>
+      <div class="note"><span class="tag">Missing album names?</span> &nbsp;Check the album, album artist and track number tags in the audio files. The app groups albums using these tags even when you organise your own folders.</div>
+      <a class="next" href="#extras">Explore optional settings →</a>
+    </details>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 14-5-3-9 9"/></svg></span>
+        <h2>Artist artwork, sync and Sonos</h2>
+      </summary>
+      <p class="sub-lead">You can play your albums with just the read-only S4 key. These extra features are optional.</p>
+      <h3 class="subhead">Artist images and information</h3>
+      <ol class="steps-list">
+        <li>For artist backgrounds, request a personal API key from <a href="https://fanart.tv/get-an-api-key/">fanart.tv</a>. For extra artist information, you can get a separate API key from <a href="https://www.last.fm/api">Last.fm</a>.</li>
+        <li>In <b>Settings → Artwork and artist info</b>, paste each provider’s key into its own field and tap <b>Save key</b>. Keep the MEGA key pair in the MEGA S4 settings.</li>
+      </ol>
+      <h3 class="subhead">When to allow writes</h3>
+      <ol class="steps-list">
+        <li>To send playlists, favourites and listening history to another device, use <b>Settings → Sync with MEGA</b>. Uploading changes needs write access to <code class="kbd">.beam/</code> in your bucket. With a read-only key, the device can still use existing shared data.</li>
+        <li>Playing compatible tracks on Sonos only requires read access. Creating new speaker-ready copies requires write access to <code class="kbd">Sonos/</code>. See <a href="features.html#sonos">Sonos playback options</a> before changing permissions.</li>
+      </ol>
+      <div class="note"><span class="tag">Keep write access limited</span> &nbsp;If you enable either feature, restrict writes to the folders you need. Keep your original music read-only.</div>
+    </details>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12.4 12.2 12 13 12 14m0 3h.01"/></svg></span>
+        <h2>Troubleshooting</h2>
+      </summary>
+      <p class="sub-lead">Start with the message you see in the app.</p>
+      <ol class="steps-list">
+        <li><b>Object storage is missing.</b> Use MEGA in a desktop browser and check that S4 is available and enabled on your plan. A Cloud drive folder alone won’t work.</li>
+        <li><b>Bucket not found.</b> Check the name against MEGA. Remove any path, link or trailing slash. Check the endpoint and region together.</li>
+        <li><b>Access denied or invalid signature.</b> Check that the key is enabled, both values belong to the same pair and your device’s date and time are automatic. The user needs permission to list the bucket and read its files.</li>
+        <li><b>Connected but no tracks.</b> Check that the bucket contains supported audio files outside the <code class="kbd">Sonos/</code> folder. Run <b>Settings → Library → Scan for changes</b>.</li>
+        <li><b>Playback works but sync cannot upload.</b> A read-only key is enough for playback. Check the <a href="#extras">optional write permissions</a> before you enable uploads.</li>
+      </ol>
+      <div class="note warn"><span class="tag">If a key is exposed</span> &nbsp;Disable it in MEGA under <b>Object storage → Keys</b>. Create a replacement for the same limited user and update any devices using the old pair.</div>
+    </details>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <h2>Ready to listen?</h2>
+    <p>Start with one track. Once it plays, add your other albums and scan for changes.</p>
+    <a class="btn" href="./">Back to Beam Music</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./" class="brand"><img src="assets/beam-music.svg" width="30" height="30" alt="">Beam Music</a>
+    <div class="fnav">
+      <a href="features.html">Feature guide</a>
+      <a href="download/">Download page</a>
+      <a href="../setup.html">Beam TV setup</a>
+      <a href="../books/setup.html">Beam Books setup</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</body>
+</html>

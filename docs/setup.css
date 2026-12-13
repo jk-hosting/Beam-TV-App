@@ -1,0 +1,75 @@
+/* Shared by the TV, Music and Books guides. Base components come from site.css. */
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.guide-links{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+.guide-links .products{display:flex;gap:16px}
+.guide-links a{padding:5px 0;color:var(--muted)}
+.guide-links a:hover,.guide-links a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
+.hero{padding:60px 0 20px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3rem);text-wrap:balance}
+.hero p.lead{font-size:1.14rem;max-width:640px}
+.hero .lead a,.note a,.sub-lead a,.next{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.cta-row{margin-top:26px}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.fcard{padding:22px}
+.fcard .ico{width:44px;height:44px;border-radius:12px;margin-bottom:14px}
+.fcard .ico svg{width:22px;height:22px}
+.fcard h3{font-size:1.02rem;margin-bottom:6px}
+.fcard p{font-size:.92rem}
+.fcard .free{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(126,166,255,.1);border:1px solid var(--line);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.steps{margin-top:40px}
+.step small{font-size:.85rem}
+a.step:hover .lbl{color:var(--accent)}
+section{padding:60px 0}
+section+section{border-top:1px solid var(--line2)}
+.shead{display:flex;align-items:center;gap:14px}
+.shead .badge{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(91,139,245,.14);border:1px solid var(--line);color:var(--accent)}
+.shead .badge svg{width:23px;height:23px}
+.shead h2{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sub-lead{color:var(--muted);font-size:1.05rem;margin:16px 0 0;max-width:720px}
+.subhead{font-family:'Sora',sans-serif;font-weight:700;font-size:1.12rem;margin:34px 0 4px}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:2px 7px;color:var(--ink);overflow-wrap:anywhere}
+.note.warn{background:rgba(255,184,77,.07);border-color:rgba(255,184,77,.32)}
+.note.warn .tag{color:var(--kids)}
+.next{display:inline-block;margin-top:22px;font-weight:600}
+.fields{margin:20px 0;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.fields div{display:grid;grid-template-columns:9rem 1fr;gap:10px;padding:15px 20px}
+.fields div+div{border-top:1px solid var(--line)}
+.fields dt{font-weight:600}
+.fields dd{color:var(--muted);margin:0;overflow-wrap:anywhere}
+.grid4{gap:18px;margin-top:34px}
+.grid4 .fcard{border-radius:18px}
+.closer{text-align:center;padding:80px 0}
+.closer h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.closer p{color:var(--muted);font-size:1.06rem;margin:14px auto 26px;max-width:520px}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:100;background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:8px}
+.skip:focus{top:.5rem}
+@media(max-width:900px){
+  .req{grid-template-columns:1fr}
+  a.fcard{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+  a.fcard .ico{grid-row:span 2;margin-bottom:0}
+}
+@media(max-width:560px){
+  .hero{padding-top:36px}
+  .guide-links .eyebrow{width:100%}
+  .guide-links .products{gap:12px;font-size:.82rem}
+  .hero h1 .accent{display:inline-block}
+  .cta-row a{justify-content:center;flex:1 0 auto}
+  .cta-row{gap:10px}
+  .fields div{grid-template-columns:1fr;gap:4px}
+  .shead{gap:10px}
+  .shead h2{font-size:clamp(1.18rem,5.6vw,1.55rem)}
+  .shead .badge{width:36px;height:36px}
+  .req{gap:12px;margin-top:28px}
+  .fcard{padding:16px}
+  .arrow{transform:rotate(90deg)}
+  section{padding:36px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn:hover,.fcard:hover{transform:none}
+}
+.policy{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.95rem;color:var(--muted)}
+.policy summary{color:var(--accent);cursor:pointer;font-weight:600}
+.policy pre{padding:14px;background:var(--bg2);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;font-size:.87rem}
+.policy code,.policy b{color:var(--ink)}
+.policy p:last-child{margin-bottom:0}

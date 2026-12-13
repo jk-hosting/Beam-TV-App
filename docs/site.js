@@ -60,16 +60,25 @@
 
   // A link to a collapsed setup section (#mega, #receiver, ...) opens it.
   var openTarget = function () {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     if (!id) return;
     var el = document.getElementById(id);
-    if (!el) return;
+    if (!el || el.matches("body, main")) return;
     var d = el.matches("details") ? el : el.querySelector("details.acc");
     if (d && !d.open) {
       d.open = true;
       el.scrollIntoView();
     }
   };
+  // Reopening the same shortcut after closing its panel doesn't fire hashchange.
+  if (document.querySelector(".guide-links")) {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === location.hash && !event.defaultPrevented &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openTarget();
+    });
+  }
   window.addEventListener("hashchange", openTarget);
   openTarget();
 

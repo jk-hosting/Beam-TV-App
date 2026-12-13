@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="has-subnav">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam Books setup guide — MEGA S4 access keys and offline reading</title>
+<meta name="description" content="Add local books on Android or connect Beam Books to MEGA S4. Create an access key and secret key, open a book and save a copy for offline reading.">
+<meta name="theme-color" content="#0B0D12">
+<link rel="canonical" href="https://streamwithbeam.com/books/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Set up Beam Books">
+<meta property="og:description" content="Add local books on Android or connect Beam Books to MEGA S4. Create an access key and secret key, open a book and save a copy for offline reading.">
+<meta property="og:url" content="https://streamwithbeam.com/books/setup.html">
+<meta property="og:image" content="https://streamwithbeam.com/books/assets/art/beam-books.jpg">
+<link rel="icon" href="assets/icons/beam-books.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2f67fda4">
+<link rel="stylesheet" href="../setup.css?v=f1beda91">
+<script defer src="../site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to setup</a>
+<div class="appbar">
+  <span class="lbl">More apps</span>
+  <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+
+<nav aria-label="Beam family">
+  <div class="wrap">
+    <a href="../index.html" class="brand"><span class="mark"><svg viewBox="0 0 100 100"><polygon points="35,25 78,50 35,75" fill="#7EA6FF"/></svg></span>Beam</a>
+    <div class="navlinks" id="navlinks">
+      <a href="../tv.html">Beam TV</a>
+      <a class="tv-companions" href="../mobile.html">Mobile</a>
+      <a href="../receiver.html">Receiver</a>
+      <a href="setup.html" aria-current="page">Setup</a>
+      <a class="product-start" href="../music/">Beam Music</a>
+      <a class="product-start" href="./">Beam Books</a>
+      <a class="menu-cta" href="https://get.streamwithbeam.com/books">Try Beam Books free</a>
+    </div>
+    <a class="btn small nav-cta" href="https://get.streamwithbeam.com/books">Try Beam Books free</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<main id="content">
+<header class="hero">
+  <div class="wrap narrow">
+    <div class="guide-links" role="navigation" aria-label="Setup guides">
+      <span class="eyebrow">Setup guide</span>
+      <span class="products">
+        <a href="../setup.html">Beam TV</a>
+        <a href="../music/setup.html">Beam Music</a>
+        <a href="setup.html" aria-current="page">Beam Books</a>
+      </span>
+    </div>
+    <h1>Set up <span class="accent">Beam Books.</span></h1>
+    <p class="lead">For files already on your device, open <a href="#local">Library → Add files</a>. To read from the cloud, follow the steps below to connect your own MEGA S4 bucket.</p>
+    <div class="cta-row">
+      <a class="btn" href="#keys">Get MEGA access keys</a>
+      <a class="btn-ghost" href="#connect">I have my keys</a>
+    </div>
+
+    <div class="req">
+      <a class="fcard" href="#local">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Android 7.0+</h3>
+        <p>Use a 64-bit phone, tablet or foldable. You can read local books without MEGA.</p>
+      </a>
+      <a class="fcard" href="#mega">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 18 18H7Z"/></svg></div>
+        <h3>A MEGA S4 bucket</h3>
+        <p>Optional cloud storage for PDFs, EPUBs, comics and text files.</p>
+      </a>
+      <a class="fcard" href="#keys">
+        <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></div>
+        <h3>An S4 key pair</h3>
+        <p>Only for cloud books. A read-only key lets you browse, open and save them.</p>
+      </a>
+    </div>
+
+    <div class="steps" role="navigation" aria-label="MEGA S4 setup steps">
+      <a class="step" href="#mega"><span class="num">1</span><span class="lbl">ADD FILES</span><small class="muted">Upload one book</small></a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="step" href="#keys"><span class="num">2</span><span class="lbl">GET KEYS</span><small class="muted">Create an S4 user</small></a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="step" href="#connect"><span class="num">3</span><span class="lbl">CONNECT</span><small class="muted">Open the Mega tab</small></a>
+    </div>
+  </div>
+</header>
+
+<div class="subnav" role="navigation" aria-label="On this page">
+  <div class="wrap narrow">
+    <a href="#local">Local files</a>
+    <a href="#mega">Bucket</a>
+    <a href="#keys">Access keys</a>
+    <a href="#connect">Connect</a>
+    <a href="#offline">Offline</a>
+    <a href="#help">Help</a>
+  </div>
+</div>
+
+<section id="local">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg></span>
+        <h2>Install and open a local book</h2>
+      </summary>
+      <p class="sub-lead">You can use Beam Books without a cloud account. Skip the MEGA steps if you only read files on this device.</p>
+      <ol class="steps-list">
+        <li>On your device, open the <a href="https://get.streamwithbeam.com/books">Beam Books download page</a> and tap <b>Download Beam Books</b>. Open the APK and follow the Android installation prompts. See the <a href="./#install">installation and trial details</a> if you need help.</li>
+        <li>In Beam Books, open <b>Library</b> and tap <b>Add files</b>. Select a PDF, EPUB, CBZ, CBR or TXT file in the Android file picker.</li>
+        <li>Tap the imported book to open it. Use <b>Library</b> to choose another book and <b>Viewer</b> to return to your open tabs.</li>
+      </ol>
+      <a class="next" href="#offline">Read and listen offline →</a>
+    </details>
+  </div>
+</section>
+
+<section id="mega">
+  <div class="wrap narrow">
+    <details class="acc" open>
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 18 18H7Z"/></svg></span>
+        <h2>Create a MEGA S4 bucket</h2>
+      </summary>
+      <p class="sub-lead">A bucket is where MEGA S4 stores your files. A folder in Cloud drive or a public file link won’t work here.</p>
+      <ol class="steps-list">
+        <li>Sign in to <a href="https://mega.nz/" rel="noreferrer">MEGA on the web</a>, preferably on a computer. Open <b>Object storage</b>. If prompted, check your plan and enable <b>MEGA S4</b>.</li>
+        <li>Select <b>Create bucket</b>. Use <code class="kbd">books</code> to match the app’s default, or use an existing bucket and keep its exact name handy. Leave public access off.</li>
+        <li>Open the bucket and upload one PDF or EPUB. You can create folders for novels, comics or textbooks. If the file is in Cloud drive, copy it into the bucket first.</li>
+      </ol>
+      <div class="note"><span class="tag">Example</span> &nbsp;For <code class="kbd">books/Novels/Wild North.epub</code>, enter only <code class="kbd">books</code> in the Bucket field. The Novels folder will appear inside the Mega tab.</div>
+      <a class="next" href="#keys">Create your access key →</a>
+    </details>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></span>
+        <h2>Get your access key and secret key</h2>
+      </summary>
+      <p class="sub-lead">Start with a <a href="#mega">private S4 bucket</a>. Then open <a href="https://mega.nz/" rel="noreferrer">MEGA on the web</a> to create a key pair. Your MEGA email, password and recovery key won’t work in Beam Books.</p>
+      <h3 class="subhead">Create a dedicated user in MEGA</h3>
+      <ol class="steps-list">
+        <li>In <b>Object storage → Users</b>, choose <b>Create user</b>. Enter a name such as <code class="kbd">beam-books</code>. Skip groups unless you already have one with the right permissions.</li>
+        <li>To limit access to one bucket, skip <b>Attach policies to user</b> for now. Set permissions on the bucket after creating the user. The built-in <a href="https://github.com/meganz/s4-specs#32-s4-managed-policies"><code class="kbd">S3ReadAccess</code></a> covers <b>all buckets</b>. Choose it only if you intend to grant that access.</li>
+        <li>Review the permissions and finish creating the user. On the confirmation screen, copy the <b>Access key</b> and <b>Secret key</b> together or select <b>Download</b> to save the pair securely. Use the actual key values in the app. The username and key name are just labels.</li>
+      </ol>
+      <h3 class="subhead">Limit access to one bucket</h3>
+      <ol class="steps-list">
+        <li>In <b>Users</b>, choose the new user and select <b>Copy ARN</b>. This identifies the user in a bucket policy. It’s separate from the key pair.</li>
+        <li>Open <b>Bucket settings → Policies</b> for <code class="kbd">books</code> or your chosen bucket. Grant that user’s ARN <code class="kbd">s3:ListBucket</code> on the bucket and <code class="kbd">s3:GetObject</code> on the files inside it. Keep public access off and preserve any existing rules.</li>
+        <li>Check that the user has no broader access through another policy or group. If someone else manages the bucket, give them the user ARN and ask for those two permissions.</li>
+      </ol>
+      <details class="policy">
+        <summary>Show a read-only policy for the <code class="kbd">books</code> bucket</summary>
+        <p>Use this example only for a bucket with no existing policy. In MEGA’s policy editor, replace both copies of <code>USER_ARN</code> with the value from <b>Copy ARN</b>. If your bucket has another name, change <code class="kbd">books</code> in both resource lines. Check the user and bucket before saving.</p>
+        <pre><code>{
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": { "AWS": "USER_ARN" },
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::books"
+      },
+      {
+        "Effect": "Allow",
+        "Principal": { "AWS": "USER_ARN" },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::books/*"
+      }
+    ]
+  }</code></pre>
+        <p>The final <code>/*</code> covers the files in the bucket. Never use <code>*</code> in place of the user ARN. If a policy already exists, ask whoever maintains it to add the two permissions to the existing rules.</p>
+      </details>
+      <h3 class="subhead">Need a second key for an existing user?</h3>
+      <ol class="steps-list">
+        <li>If your user already has read access, open <b>Object storage → Keys → Create key</b>. Give the key a name you’ll recognise, such as <code class="kbd">beam-books-phone</code>.</li>
+        <li>Under <b>Assign to user</b>, select your limited <b>Sub-user</b>. Avoid <b>Root user</b>, which has full access. Choose <b>Create key</b> and copy both values from the same pair.</li>
+      </ol>
+      <div class="note warn"><span class="tag">Keep both values private</span> &nbsp;Enter them only in the app. Never send them to support or share a screenshot of them. Store any downloaded key file securely.</div>
+      <a class="next" href="#connect">Enter the keys in Beam Books →</a>
+    </details>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/></svg></span>
+        <h2>Connect Beam Books</h2>
+      </summary>
+      <p class="sub-lead">In the Library, tap the settings icon. Under <span class="path">Mega S4</span>, choose <span class="path">Connect Mega S4</span>.</p>
+      <dl class="fields">
+        <div><dt>Bucket</dt><dd><code class="kbd">books</code> or your exact bucket name, without slashes or folder names.</dd></div>
+        <div><dt>Access key</dt><dd>Paste the <b>Access key</b> from MEGA.</dd></div>
+        <div><dt>Secret key</dt><dd>Paste the matching <b>Secret key</b>. Keep the exact capitalisation.</dd></div>
+        <div><dt>Endpoint</dt><dd>Leave this collapsed. The app uses <code class="kbd">s3.g.s4.mega.io</code> and handles the signing region automatically. Expand <b>Endpoint</b> only if MEGA gave you a regional address.</dd></div>
+      </dl>
+      <ol class="steps-list">
+        <li>Tap <b>Connect</b>. Beam Books tests access to the bucket before saving the keys on your device.</li>
+        <li>The <b>Mega</b> tab opens at the top of your bucket. Open a folder and tap a book. PDFs stream page by page. Other formats use a temporary copy.</li>
+      </ol>
+      <div class="note"><span class="tag">Change buckets</span> &nbsp;Open <b>Settings → Mega S4 → Bucket</b> to enter another name. Your current key must be able to read that bucket.</div>
+      <a class="next" href="#offline">Keep a book for offline reading →</a>
+    </details>
+  </div>
+</section>
+
+<section id="offline">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span>
+        <h2>Save a book and listen offline</h2>
+      </summary>
+      <p class="sub-lead">Opening a cloud book can leave a temporary copy. Save it to your Library for reliable access on a journey.</p>
+      <ol class="steps-list">
+        <li>In <b>Mega</b>, open the book’s <b>More</b> menu and choose <b>Save to Library</b>. Wait for the saved check mark.</li>
+        <li>Open the copy in <b>Library</b>. Your reading position carries over. Try opening the book with your device offline before you travel.</li>
+        <li>For an EPUB or TXT file, tap the speaker to <b>Read aloud</b>. In <b>Read aloud settings → Voice</b>, choose an on-device voice or download an HD voice pack while you’re online.</li>
+      </ol>
+      <div class="note"><span class="tag">Control data use</span> &nbsp;<b>Settings → Wi-Fi only</b> limits Mega transfers and voice pack downloads to Wi-Fi. <b>Clear streaming cache</b> removes temporary files and leaves saved Library copies intact.</div>
+      <a class="next" href="#help">Get help with Beam Books →</a>
+    </details>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap narrow">
+    <details class="acc">
+      <summary class="shead">
+        <span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12.4 12.2 12 13 12 14m0 3h.01"/></svg></span>
+        <h2>Troubleshooting</h2>
+      </summary>
+      <p class="sub-lead">Start with the message you see in the app.</p>
+      <ol class="steps-list">
+        <li><b>Object storage is missing.</b> Use MEGA in a desktop browser and check that S4 is available and enabled on your plan. A Cloud drive folder alone won’t work.</li>
+        <li><b>Bucket not found.</b> Check the name against MEGA. Remove any path, link or trailing slash. If you changed the endpoint, check it against the one supplied by MEGA.</li>
+        <li><b>Access denied or invalid signature.</b> Check that the key is enabled, both values belong to the same pair and your device’s date and time are automatic. The user needs permission to list the bucket and read its files.</li>
+        <li><b>Connected but no books.</b> Check the selected bucket in Settings. Pull down in the Mega tab to refresh. Check for PDF, EPUB, CBZ, CBR or TXT files and use Wi-Fi if <b>Wi-Fi only</b> is on.</li>
+        <li><b>Need to reconnect?</b> Save any books you want to keep offline. Choose <b>Settings → Mega S4 → Disconnect</b> to remove the keys, streamed files and listings from this device. Books saved in Library remain. Use <b>Connect Mega S4</b> to enter the new pair.</li>
+      </ol>
+      <div class="note warn"><span class="tag">If a key is exposed</span> &nbsp;Disable it in MEGA under <b>Object storage → Keys</b>. Create a replacement for the same limited user and update any devices using the old pair.</div>
+    </details>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <h2>Ready to read?</h2>
+    <p>Open a book in Library or Mega. You can pick up where you left off next time.</p>
+    <a class="btn" href="./">Back to Beam Books</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./" class="brand"><img src="assets/icons/beam-books.svg" width="30" height="30" alt="">Beam Books</a>
+    <div class="fnav">
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+      <a href="../setup.html">Beam TV setup</a>
+      <a href="../music/setup.html">Beam Music setup</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</body>
+</html>
