@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beam Books — PDF, EPUB and comic reader for Android</title>
-<meta name="description" content="Beam Books: a fast, focused reader for PDFs, EPUB books, comics (CBZ, CBR) and text files. Tabs, auto-resume, bookmarks, night mode and layouts for phone, tablet and foldable. Free for 7 days, then €3.99 once.">
+<meta name="description" content="Beam Books: a fast, focused reader for PDFs, EPUB books, comics (CBZ, CBR) and text files. Read aloud, save books offline from MEGA S4 and switch between tabs on phones, tablets and foldables. Free for 7 days, then €3.99 once.">
 <meta name="theme-color" content="#0B0D12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Beam Books — PDF, EPUB and comic reader for Android">
 <meta property="og:description" content="A fast, focused reader for PDFs, EPUB books, comics and text files. Free for 7 days, then €3.99 once.">
 <meta property="og:url" content="https://streamwithbeam.com/books/">
-<meta property="og:image" content="https://streamwithbeam.com/books/assets/screenshots/library.png">
+<meta property="og:image" content="https://streamwithbeam.com/books/assets/art/beam-books.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Beam Books — PDF, EPUB and comic reader for Android">
 <meta name="twitter:description" content="A fast, focused reader for PDFs, EPUB books, comics and text files. Free for 7 days, then €3.99 once.">
-<meta name="twitter:image" content="https://streamwithbeam.com/books/assets/screenshots/library.png">
+<meta name="twitter:image" content="https://streamwithbeam.com/books/assets/art/beam-books.jpg">
 <link rel="canonical" href="https://streamwithbeam.com/books/">
 <link rel="icon" type="image/svg+xml" href="assets/icons/beam-books.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css?v=c75654bb">
 <style>
-  /* Beam Books only: app icon, phone screenshots beside the text, FAQ. */
+  /* Pair the sample book with its open page, like the album and player in Music. */
+  .phero .wrap{display:grid; grid-template-columns:1.08fr 1fr; gap:48px; align-items:center}
+  .phero h1{font-size:clamp(3rem,5vw,4.55rem); letter-spacing:-.06em; line-height:1.04}
+  .phero h1 .accent{display:block}
+  .phero .pills{max-width:380px}
+  .steps-list a{overflow-wrap:anywhere}
+  .book-preview{position:relative; margin:0; aspect-ratio:1.05; isolation:isolate}
+  .book-cover{position:absolute; width:55%; left:4%; top:6%; transform:rotate(-7deg); border-radius:3px 6px 6px 3px; box-shadow:0 20px 34px #0009}
+  .book-cover img{border-radius:inherit; width:100%; height:auto}
+  .book-cover::after{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(90deg,#0007,#fff2 1.4%,#0003 3.2%,transparent 5%); border:1px solid #fff2}
+  .phone{display:block; padding:5px; border-radius:24px}
+  .phone img{height:auto; border-radius:19px}
+  .phone:hover,.phone:focus-visible{border-color:var(--accent)}
+  .book-preview .phone{position:absolute; width:40%; bottom:1%; right:4%; transform:rotate(5deg); box-shadow:0 20px 36px #0009}
+  @media(min-width:901px) and (max-width:1024px){
+    nav .wrap{gap:16px}
+    .navlinks{--link-gap:16px}
+  }
+  @media(max-width:900px){
+    .phero{padding-top:32px}
+    .phero .wrap{grid-template-columns:1fr; gap:0}
+    .phero .wrap>div{display:contents}
+    .phero .lead,.phero .cta-row,.phero .pills{order:1}
+    .book-preview{margin:12px 0 24px; width:min(100%,440px); justify-self:center}
+    .phero h1{font-size:clamp(2.4rem,9vw,3.8rem)}
+  }
+  @media(max-width:480px){
+    .phero .cta-row{gap:10px}
+    .phero .cta-row a{font-size:.9rem; padding:12px}
+    .phone{padding:4px; border-radius:18px}
+    .phone img{border-radius:14px}
+  }
   .bshots{display:flex; gap:20px; justify-content:center; align-items:flex-start}
   .bshots figure{margin:0; flex:0 1 225px; min-width:0}
   .bshots.one figure{flex-basis:255px}
@@ -66,25 +97,33 @@
 
 <header class="phero">
   <div class="wrap">
-    <div class="product-id"><img src="assets/icons/beam-books.svg" width="46" height="46" alt=""><span class="eyebrow">Beam Books · Android</span></div>
-    <h1>Read more. <span class="accent">Fumble less.</span></h1>
-    <p class="lead">A fast, focused reader for PDFs, EPUB books, comics and text files. Open your whole library as tabs and pick up on the exact page you left, every time, on phone, tablet and foldable.</p>
-    <div class="cta-row">
-      <a class="btn" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
-      <a class="btn-ghost" href="#install">How to install</a>
+    <div>
+      <div class="product-id"><img src="assets/icons/beam-books.svg" width="46" height="46" alt=""><span class="eyebrow">Beam Books · Android</span></div>
+      <h1>Read more. <span class="accent">Fumble less.</span></h1>
+      <p class="lead">Read PDFs, EPUBs, comics and text files on your Android phone, tablet or foldable. Listen to books, browse your own MEGA S4 library and pick up where you left off.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://get.streamwithbeam.com/books">Try free for 7 days</a>
+        <a class="btn-ghost" href="#install">How to install</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Free for 7 days</span>
+        <span class="pill">Then <b>€3.99</b>, once</span>
+        <span class="pill">PDF · EPUB · CBZ · CBR · TXT</span>
+        <span class="pill">Android 7.0+</span>
+      </div>
     </div>
-    <div class="pills">
-      <span class="pill">Free for 7 days</span>
-      <span class="pill">Then <b>€3.99</b>, once</span>
-      <span class="pill">PDF · EPUB · CBZ · CBR · TXT</span>
-      <span class="pill">Android 7.0+</span>
-    </div>
+    <figure class="book-preview">
+      <div class="book-cover"><img src="assets/art/wild-north.webp" width="800" height="1200" alt="Wild North by Mara Vale, a red fox beneath a golden moon"></div>
+      <a class="phone" href="assets/screens/reading.webp" aria-label="Open full-size reader preview"><img src="assets/screens/reading.webp" width="1236" height="2745" alt="Beam Books open to A trail in the snow, page 42 of Wild North" fetchpriority="high"></a>
+    </figure>
   </div>
 </header>
 
 <div class="subnav" aria-label="On this page">
   <div class="wrap">
     <a href="#library">Library</a>
+    <a href="#listen">Read aloud</a>
+    <a href="#mega">Mega</a>
     <a href="#reading">Resume</a>
     <a href="#navigate">Find</a>
     <a href="#night">Day &amp; night</a>
@@ -102,17 +141,58 @@
       <div class="txt">
         <span class="eyebrow">Library</span>
         <h2>Every document you own, one tap away</h2>
-        <p class="muted">Beam Books treats your files like a library you live in, not a pile of one-offs. Open several at once, pin the ones you reach for, and see how far you are before you open them.</p>
+        <p class="muted">Jump back in with Continue reading, browse the Recently read shelf or switch from covers to a compact list. Beam Books remembers your preferred view.</p>
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Tabs.</b> Open several documents and switch between them like browser tabs.</span></div>
           <div class="item"><span class="dot"></span><span><b>Pinned.</b> Keep the important ones at the top of the library.</span></div>
-          <div class="item"><span class="dot"></span><span><b>Search and sort.</b> By name, date added, recently opened or last modified.</span></div>
-          <div class="item"><span class="dot"></span><span><b>Progress on every file.</b> Page, percent and size at a glance, such as p.45 / 500 · 9% · 3.2 MB.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Search and sort.</b> Search by filename, filter by format and sort by name, date added or last opened.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Progress on every file.</b> Check the progress bar on a cover or see page counts and file sizes in list view.</span></div>
         </div>
       </div>
       <div class="bshots">
-        <figure><div class="phone"><img src="assets/screenshots/library.png" alt="Beam Books library with pinned files and reading progress"></div><figcaption>Pinned files and progress</figcaption></figure>
-        <figure><div class="phone"><img src="assets/screenshots/toolbar-menu.png" alt="Reading view with document tabs along the bottom and the toolbar menu open" loading="lazy"></div><figcaption>Tabs along the bottom, every control in one menu</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/library.webp" aria-label="Open full-size Library preview"><img src="assets/screens/library.webp" width="1236" height="2745" alt="Wild North at 33% above the recently read shelf and pinned books" loading="lazy"></a><figcaption>Pinned files and progress</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/toolbar-menu.webp" aria-label="Open full-size Toolbar menu preview"><img src="assets/screens/toolbar-menu.webp" width="1236" height="2745" alt="Reading tools open above three document tabs" loading="lazy"></a><figcaption>Document tabs and reading tools</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="listen">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="txt">
+        <span class="eyebrow">Read aloud</span>
+        <h2>Listen from the page you’re on</h2>
+        <p class="muted">Open an EPUB or a text file and tap the speaker. The highlight follows the narration. Skip back a sentence, pause, or jump straight to a chapter in the EPUB.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Choose a voice.</b> Preview Android voices or download Kokoro HD and Supertonic HD voices for offline listening.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Set the pace.</b> Adjust the speed from 0.5× to 3×. Turn on Natural reading for pauses between paragraphs and chapters.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Listen hands-free.</b> Use Android media controls during natural reading, or set a sleep timer for 15, 30, 45 or 60 minutes.</span></div>
+        </div>
+      </div>
+      <div class="bshots">
+        <figure><a class="phone" href="assets/screens/read-aloud.webp" aria-label="Open full-size preview of sentence highlighting"><img src="assets/screens/read-aloud.webp" width="1236" height="2745" alt="Solaris Bay with a highlighted passage, playback controls and speed set to 1.2×" loading="lazy"></a><figcaption>Sentence highlighting</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/speech-settings.webp" aria-label="Open full-size preview of voice, speed and sleep timer"><img src="assets/screens/speech-settings.webp" width="1236" height="2745" alt="Read aloud settings with Natural reading on and a 30-minute sleep timer" loading="lazy"></a><figcaption>Voice, speed and sleep timer</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mega">
+  <div class="wrap">
+    <div class="split">
+      <div class="txt">
+        <span class="eyebrow">MEGA S4</span>
+        <h2>Keep the whole shelf within reach</h2>
+        <p class="muted">Connect your own MEGA S4 bucket in Settings. The Mega tab shows your folders and book covers alongside the books you’ve been reading.</p>
+        <div class="sub">
+          <div class="item"><span class="dot"></span><span><b>Find a book.</b> Search across folders or sort by name, date modified or size. Use the A–Z strip to jump through long alphabetical lists.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Open or save.</b> PDFs stream page by page. Other formats download to temporary storage. Choose Save to Library to keep a copy offline, with your place intact.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Manage storage.</b> Limit or clear the streaming cache. Turn on Wi-Fi only for Mega transfers and voice pack downloads.</span></div>
+        </div>
+      </div>
+      <div class="bshots one">
+        <figure><a class="phone" href="assets/screens/mega.webp" aria-label="Open full-size preview of folders and offline copies"><img src="assets/screens/mega.webp" width="1236" height="2745" alt="Mega tab with folders, cover grid and download check marks on saved books" loading="lazy"></a><figcaption>Folders and offline copies</figcaption></figure>
       </div>
     </div>
   </div>
@@ -128,11 +208,11 @@
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Auto-resume.</b> Every file opens on your last page.</span></div>
           <div class="item"><span class="dot"></span><span><b>Per-file memory.</b> Page, layout and position are saved for each file separately.</span></div>
-          <div class="item"><span class="dot"></span><span><b>Bookmarks.</b> Mark any page and jump straight back to it.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Bookmarks.</b> Save a PDF page and jump straight back to it.</span></div>
         </div>
       </div>
       <div class="bshots one">
-        <figure><div class="phone"><img src="assets/screenshots/bookmarks.png" alt="Bookmarks panel listing saved pages" loading="lazy"></div><figcaption>Bookmarks</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/bookmarks.webp" aria-label="Open full-size Bookmarks preview"><img src="assets/screens/bookmarks.webp" width="1236" height="2745" alt="Five bookmarks saved in Wild North" loading="lazy"></a><figcaption>Bookmarks</figcaption></figure>
       </div>
     </div>
   </div>
@@ -144,7 +224,7 @@
       <div class="txt">
         <span class="eyebrow">Find</span>
         <h2>Get to the right page in seconds</h2>
-        <p class="muted">Long manuals and dense guides stop being a chore. Search inside the document, jump through its contents, or go straight to a page number.</p>
+        <p class="muted">Search the text of a PDF, jump through its outline or go straight to a page number.</p>
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Search.</b> Find text in the document, with next and previous match.</span></div>
           <div class="item"><span class="dot"></span><span><b>Table of contents.</b> Tap through the document's own outline.</span></div>
@@ -152,8 +232,8 @@
         </div>
       </div>
       <div class="bshots">
-        <figure><div class="phone"><img src="assets/screenshots/contents.png" alt="Table of contents panel" loading="lazy"></div><figcaption>Table of contents</figcaption></figure>
-        <figure><div class="phone"><img src="assets/screenshots/go-to-page.png" alt="Go to page dialog" loading="lazy"></div><figcaption>Go to page</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/contents.webp" aria-label="Open full-size Table of contents preview"><img src="assets/screens/contents.webp" width="1236" height="2745" alt="Chapters and page numbers in Wild North" loading="lazy"></a><figcaption>Table of contents</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/go-to-page.webp" aria-label="Open full-size Go to page preview"><img src="assets/screens/go-to-page.webp" width="1236" height="2745" alt="Go to page dialog with page 109 entered" loading="lazy"></a><figcaption>Go to page</figcaption></figure>
       </div>
     </div>
   </div>
@@ -165,16 +245,16 @@
       <div class="txt">
         <span class="eyebrow">Day &amp; night</span>
         <h2>Comfortable reading, day or night</h2>
-        <p class="muted">The dark interface keeps distractions away, and night mode inverts page colours for low light. Tap once to go full screen and let the page take over.</p>
+        <p class="muted">Switch to a dark page at bedtime, or tap the centre of the page to hide the controls.</p>
         <div class="sub">
-          <div class="item"><span class="dot"></span><span><b>Night mode.</b> Inverts page colours for reading in the dark.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Night mode.</b> Invert colours in PDFs or use light text on a dark background in EPUBs.</span></div>
           <div class="item"><span class="dot"></span><span><b>Full screen.</b> One tap hides everything but the page.</span></div>
           <div class="item"><span class="dot"></span><span><b>Zoom to 8×.</b> Pinch, double-tap and pan freely without losing your place.</span></div>
         </div>
       </div>
       <div class="bshots">
-        <figure><div class="phone"><img src="assets/screenshots/layout-day.png" alt="Reading view in day mode" loading="lazy"></div><figcaption>Day</figcaption></figure>
-        <figure><div class="phone"><img src="assets/screenshots/layout-night.png" alt="Reading view in night mode" loading="lazy"></div><figcaption>Night</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/layout-day.webp" aria-label="Open full-size Day mode preview"><img src="assets/screens/layout-day.webp" width="1236" height="2745" alt="The long dusk in day mode with black type on a white page" loading="lazy"></a><figcaption>Day</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/layout-night.webp" aria-label="Open full-size Night mode preview"><img src="assets/screens/layout-night.webp" width="1236" height="2745" alt="The same page in night mode with the illustration and text inverted" loading="lazy"></a><figcaption>Night</figcaption></figure>
       </div>
     </div>
   </div>
@@ -186,16 +266,16 @@
       <div class="txt">
         <span class="eyebrow">Layouts</span>
         <h2>Single, double or cover</h2>
-        <p class="muted">Pick the layout that suits the document and the device in your hands. Every file keeps its own choice and opens with it next time.</p>
+        <p class="muted">Choose a layout for each PDF or comic. Beam Books remembers the choice next time you open it.</p>
         <div class="sub">
           <div class="item"><span class="dot"></span><span><b>Single.</b> One page at a time.</span></div>
           <div class="item"><span class="dot"></span><span><b>Double.</b> Two pages side by side.</span></div>
           <div class="item"><span class="dot"></span><span><b>Cover.</b> Book style, with the cover on its own.</span></div>
-          <div class="item"><span class="dot"></span><span><b>Out of the way.</b> Contents, bookmarks, go to page and layout sit in one menu, and the toolbar hides while you read.</span></div>
+          <div class="item"><span class="dot"></span><span><b>Out of the way.</b> In landscape on a phone, the tabs and tools share the top bar to give the page more room.</span></div>
         </div>
       </div>
       <div class="bshots one">
-        <figure><div class="phone"><img src="assets/screenshots/layout-picker.png" alt="Page layout picker with Single, Double and Cover" loading="lazy"></div><figcaption>Page layout</figcaption></figure>
+        <figure><a class="phone" href="assets/screens/layout-picker.webp" aria-label="Open full-size Page layout preview"><img src="assets/screens/layout-picker.webp" width="1236" height="2745" alt="Single, Double and Cover layouts with Double selected" loading="lazy"></a><figcaption>Page layout</figcaption></figure>
       </div>
     </div>
   </div>
@@ -212,11 +292,11 @@
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21h14"/></svg></div><h3>EPUB books</h3><p>Text that reflows to fit your screen, with contents, adjustable text size and night mode. Your place is saved to the exact spot in the chapter.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></div><h3>Comics: CBZ &amp; CBR</h3><p>Single pages or two-page spreads, with wide spreads kept whole. Pinch or double-tap to zoom, tap the edges to turn, and drag a slider to any page.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></div><h3>Manga, right to left</h3><p>Read right to left with one tap. Comics tagged as manga open that way by themselves, and every comic remembers its own direction.</p></div>
-      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><h3>Text files too</h3><p>Plain .txt files open in a reading view with adjustable text size, and Beam Books remembers your spot there too.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><h3>Text files too</h3><p>Resize the text, listen aloud or start narration from a passage. Your place is saved as you read.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Password-protected PDFs</h3><p>Unlock protected documents with a simple prompt, and try again if the password is wrong.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/></svg></div><h3>Safe with bad files</h3><p>A clear message when a file is missing, damaged or unreadable. No crashes.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M15 7h5v14h-8"/></svg></div><h3>Every screen</h3><p>Layouts tuned for phones, large tablets and foldable or dual-screen devices.</p></div>
-      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Sort &amp; filter</h3><p>Order your collection by name, date added, recently opened or last modified.</p></div>
+      <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Sort &amp; filter</h3><p>Narrow your library to PDFs, EPUBs, comics or text files. Sort by name, date added or last opened.</p></div>
       <div class="fcard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>File details</h3><p>Type, size, page count, location, date added and last opened, all in one place.</p></div>
     </div>
     <div class="chips">
@@ -224,9 +304,9 @@
       <span class="chip">Android 7.0+ phones, tablets &amp; foldables</span>
       <span class="chip">Two-page spreads</span>
       <span class="chip">Night mode</span>
-      <span class="chip">No account</span>
+      <span class="chip">No Beam account</span>
       <span class="chip">No ads</span>
-      <span class="chip">Files stay on your device</span>
+      <span class="chip">Optional MEGA S4 storage</span>
     </div>
   </div>
 </section>
@@ -255,13 +335,15 @@
       <h2>Good to know</h2>
     </div>
     <div class="faq">
+      <details class="acc"><summary>Which books can I listen to?</summary><p>Read aloud works with EPUB and plain-text files. Press and hold the speaker to choose where to start. For an EPUB, pick the current page, the beginning or a chapter from its contents. PDFs and comics use visual reading tools.</p></details>
+      <details class="acc"><summary>Can I listen offline?</summary><p>Yes. Save the book on your device and choose an on-device voice or download an HD voice pack first. In Read aloud settings, open Voice to search by language or preview a voice. Android voices marked Online require a connection. You can remove voice packs in Settings to free up space.</p></details>
       <details class="acc"><summary>What files does Beam Books open?</summary><p>PDF, EPUB, comic archives (.cbz and .cbr) and plain-text .txt files. PDFs get the full reader: tabs, layouts, search, bookmarks and night mode. EPUB books reflow to your screen with adjustable text size. Comics open as pages or two-page spreads, right to left for manga. Text files open in their own reading view.</p></details>
       <details class="acc"><summary>Which devices are supported?</summary><p>64-bit Android phones, tablets and foldable or dual-screen devices running Android 7.0 or newer.</p></details>
       <details class="acc"><summary>How do the trial and the purchase work?</summary><p>The 7-day trial starts the first time Beam Books goes online. To buy, tap Unlock in the app and pay €3.99 on the page it opens. The device unlocks within seconds and keeps working offline from then on.</p></details>
       <details class="acc"><summary>Can I move it to a new device?</summary><p>Yes. Release the old device in the app, then enter its transfer code on the new one.</p></details>
       <details class="acc"><summary>Is it a subscription?</summary><p>No. One payment per device, once. No account, no ads, no recurring charges.</p></details>
       <details class="acc"><summary>Can it read books from Mega?</summary><p>Yes. In MEGA S4, create a bucket called <em>books</em>, upload your books to it and create an access key that can read it. A key limited to that one bucket is enough. Enter the key in Settings (the bucket name defaults to books and can be changed) and a Mega tab opens at the top of that bucket; nothing outside it is listed. Browse folders, search the whole bucket and open files straight away: PDFs stream page by page, while EPUBs, comics and text files download into a temporary cache. Save to Library keeps a copy for offline reading, and your place carries over. The keys stay on your phone, encrypted.</p></details>
-      <details class="acc"><summary>Where are my documents stored?</summary><p>On your device, or in your own Mega bucket if you connect one. Beam Books remembers your reading position on the device and uploads nothing. Apart from Mega, the only thing it sends is its licence check, described in the <a href="../privacy.html">privacy policy</a>.</p></details>
+      <details class="acc"><summary>Where are my documents stored?</summary><p>Imported files and reading progress stay on your device. If you connect MEGA S4, you can remove a local download and keep reading from your bucket. Disconnecting Mega leaves books saved to your Library on the device. See the <a href="../privacy.html">privacy policy</a> for licence checks.</p></details>
     </div>
   </div>
 </section>
@@ -299,7 +381,7 @@
       <a href="../terms.html">Terms</a>
       <a href="../privacy.html">Privacy</a>
     </div>
-    <div class="disc">Screens shown are screenshots of the app on an Android phone, taken before it was renamed from Glide; the documents in them are examples.</div>
+    <div class="disc">Screen illustrations follow the Beam Books Android layouts and use fictional books, AI-generated artwork and sample reading history.</div>
     <div class="copy">© 2026 Beam · Beam Books: your PDFs, books and comics on Android</div>
   </div>
 </footer>
