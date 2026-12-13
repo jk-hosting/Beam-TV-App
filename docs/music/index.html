@@ -8,10 +8,9 @@
   <meta name="description" content="Play your music from MEGA S4 on Android, a USB DAC or Sonos. Browse album artwork, build daily mixes and take your favourite records offline.">
   <link rel="canonical" href="https://streamwithbeam.com/music/">
   <link rel="icon" type="image/svg+xml" href="assets/beam-music.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=c75654bb">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css?v=2f67fda4">
   <link rel="stylesheet" href="music.css?v=5cae1769">
   <script defer src="../site.js"></script>
 </head>
@@ -19,10 +18,10 @@
 <a class="skip" href="#content">Skip to content</a>
 <div class="appbar">
   <span class="lbl">More apps</span>
-  <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog ↗</a>
-  <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain ↗</a>
-  <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang ↗</a>
-  <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye ↗</a>
+  <a href="https://jk-hosting.github.io/BoulderLog-App/">BoulderLog<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderTrain-App/">BoulderTrain<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/BoulderHang-App/">BoulderHang<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a href="https://jk-hosting.github.io/CoffeeAeye-App/">Coffee Aeye<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </div>
 <nav aria-label="Beam family">
   <div class="wrap">
@@ -52,8 +51,8 @@
     </div>
     <figure class="cover-stage" aria-label="Fictional Coast Index album sleeve beside the Beam Music player">
       <div class="record" aria-hidden="true"></div>
-      <img class="jacket" src="assets/art/coast-index.webp" alt="Coast Index by Iona Fenmere, a sea stack beneath a red sun" width="626" height="626">
-      <a class="hero-phone phone" href="assets/screens/playing.webp" aria-label="Open the full-size Now Playing preview"><img src="assets/screens/playing.webp" alt="Beam Music playing Low Water from Coast Index" width="1080" height="2340" fetchpriority="high"></a>
+      <img class="jacket" src="assets/art/coast-index.webp" srcset="assets/previews/coast-index-340.webp 340w, assets/art/coast-index.webp 626w" sizes="(max-width: 640px) min(65vw, 267px), (max-width: 1120px) 30vw, 327px" fetchpriority="high" alt="Coast Index by Iona Fenmere, a sea stack beneath a red sun" width="626" height="626">
+      <a class="hero-phone phone" href="assets/screens/playing.webp" aria-label="Open the full-size Now Playing preview"><img src="assets/previews/playing-540.webp" srcset="assets/previews/playing-320.webp 320w, assets/previews/playing-540.webp 540w" sizes="(max-width: 640px) min(38vw, 156px), 180px" alt="Beam Music playing Low Water from Coast Index" width="1080" height="2340" fetchpriority="high"></a>
     </figure>
   </div>
 </header>
@@ -79,7 +78,7 @@
       </ul>
       <a class="text-link" href="features.html#library">Library and artwork details →</a>
     </div>
-    <div class="screen-pair"><figure><a class="phone" href="assets/screens/albums.webp" aria-label="Open full-size Album library preview"><img src="assets/screens/albums.webp" width="1080" height="2340" alt="Two-column Albums view with sample covers and gold resolution badges" loading="lazy"></a><figcaption>Album library</figcaption></figure><figure><a class="phone" href="assets/screens/artist.webp" aria-label="Open full-size Artist page preview"><img src="assets/screens/artist.webp" width="1080" height="2340" alt="Iona Fenmere’s artist page with her portrait and records" loading="lazy"></a><figcaption>Artist page</figcaption></figure></div>
+    <div class="screen-pair"><figure><a class="phone" href="assets/screens/albums.webp" aria-label="Open full-size Album library preview"><img src="assets/previews/albums-540.webp" srcset="assets/previews/albums-320.webp 320w, assets/previews/albums-540.webp 540w" sizes="(max-width: 500px) calc(50vw - 38px), 224px" width="1080" height="2340" alt="Two-column Albums view with sample covers and gold resolution badges" loading="lazy"></a><figcaption>Album library</figcaption></figure><figure><a class="phone" href="assets/screens/artist.webp" aria-label="Open full-size Artist page preview"><img src="assets/previews/artist-540.webp" srcset="assets/previews/artist-320.webp 320w, assets/previews/artist-540.webp 540w" sizes="(max-width: 500px) calc(50vw - 38px), 224px" width="1080" height="2340" alt="Iona Fenmere’s artist page with her portrait and records" loading="lazy"></a><figcaption>Artist page</figcaption></figure></div>
   </div>
 </section>
 <section class="alt-band" id="discovery">
@@ -94,7 +93,7 @@
       </ul>
       <a class="text-link" href="features.html#mixes">Explore daily, artist and mood mixes →</a>
     </div>
-    <figure class="single"><a class="phone" href="assets/screens/daily-mix.webp" aria-label="Open full-size Daily Mix preview"><img src="assets/screens/daily-mix.webp" width="1080" height="2340" alt="Daily Mix 1 combines four sample album covers above its track list, starting with Low Water" loading="lazy"></a><figcaption>A daily mix from the sample library</figcaption></figure>
+    <figure class="single"><a class="phone" href="assets/screens/daily-mix.webp" aria-label="Open full-size Daily Mix preview"><img src="assets/previews/daily-mix-540.webp" srcset="assets/previews/daily-mix-320.webp 320w, assets/previews/daily-mix-540.webp 540w" sizes="240px" width="1080" height="2340" alt="Daily Mix 1 combines four sample album covers above its track list, starting with Low Water" loading="lazy"></a><figcaption>A daily mix from the sample library</figcaption></figure>
   </div>
 </section>
 <section id="sound">
@@ -109,7 +108,7 @@
       </ul>
       <a class="text-link" href="features.html#audio">Compare the audio outputs →</a>
     </div>
-    <div class="screen-pair"><figure><a class="phone" href="assets/screens/playing.webp" aria-label="Open full-size Now Playing preview"><img src="assets/screens/playing.webp" width="1080" height="2340" alt="Now Playing with Coast Index artwork, waveform, transport and a FLAC 24/96 readout" loading="lazy"></a><figcaption>Now Playing</figcaption></figure><figure><a class="phone" href="assets/screens/output.webp" aria-label="Open full-size Audio output preview"><img src="assets/screens/output.webp" width="1080" height="2340" alt="Audio output settings showing Hi-Res Direct, USB rate matching and Beam’s experimental driver" loading="lazy"></a><figcaption>Audio output</figcaption></figure></div>
+    <div class="screen-pair"><figure><a class="phone" href="assets/screens/playing.webp" aria-label="Open full-size Now Playing preview"><img src="assets/previews/playing-540.webp" srcset="assets/previews/playing-320.webp 320w, assets/previews/playing-540.webp 540w" sizes="(max-width: 500px) calc(50vw - 38px), 224px" width="1080" height="2340" alt="Now Playing with Coast Index artwork, waveform, transport and a FLAC 24/96 readout" loading="lazy"></a><figcaption>Now Playing</figcaption></figure><figure><a class="phone" href="assets/screens/output.webp" aria-label="Open full-size Audio output preview"><img src="assets/previews/output-540.webp" srcset="assets/previews/output-320.webp 320w, assets/previews/output-540.webp 540w" sizes="(max-width: 500px) calc(50vw - 38px), 224px" width="1080" height="2340" alt="Audio output settings showing Hi-Res Direct, USB rate matching and Beam’s experimental driver" loading="lazy"></a><figcaption>Audio output</figcaption></figure></div>
   </div>
 </section>
 <section class="alt-band" id="sonos">
@@ -124,7 +123,7 @@
       </ul>
       <a class="text-link" href="features.html#sonos">How Sonos copies work →</a>
     </div>
-    <figure class="single"><a class="phone" href="assets/screens/sonos.webp" aria-label="Open full-size Sonos copies preview"><img src="assets/screens/sonos.webp" width="1080" height="2340" alt="Sonos settings with Use Sonos copies and Make Sonos copies both enabled" loading="lazy"></a><figcaption>Sonos copies</figcaption></figure>
+    <figure class="single"><a class="phone" href="assets/screens/sonos.webp" aria-label="Open full-size Sonos copies preview"><img src="assets/previews/sonos-540.webp" srcset="assets/previews/sonos-320.webp 320w, assets/previews/sonos-540.webp 540w" sizes="240px" width="1080" height="2340" alt="Sonos settings with Use Sonos copies and Make Sonos copies both enabled" loading="lazy"></a><figcaption>Sonos copies</figcaption></figure>
   </div>
 </section>
 <section id="everyday">

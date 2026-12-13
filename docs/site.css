@@ -1,3 +1,12 @@
+/* Latin variable faces. Licenses are in assets/fonts alongside the WOFF2 files. */
+@font-face{
+  font-family:Inter; font-weight:400 700; font-style:normal; font-display:swap;
+  src:url("assets/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face{
+  font-family:Sora; font-weight:600 800; font-style:normal; font-display:swap;
+  src:url("assets/fonts/sora-latin.woff2") format("woff2");
+}
 /* Beam site: shared styles for every page. */
 :root{
   --bg:#0B0D12; --bg2:#0F131B; --card:#12151C; --card2:#171B26;
@@ -28,6 +37,7 @@ h1,h2,h3{font-family:'Sora',system-ui,sans-serif; line-height:1.15; margin:0}
 
 /* APP BAR */
 .appbar{
+  font-family:system-ui,sans-serif;
   display:flex; justify-content:center; align-items:center; gap:11px; flex-wrap:wrap;
   padding:9px 24px; font-size:.82rem; color:var(--muted);
   background:var(--bg2); border-bottom:1px solid var(--line2);
@@ -104,6 +114,18 @@ nav .wrap{display:flex; align-items:center; gap:24px; width:100%}
   box-shadow:0 34px 90px rgba(0,0,0,.6); background:var(--card);
 }
 .hero-art .screen{transform:perspective(1600px) rotateY(-5deg) rotateX(2deg)}
+
+/* Size screenshots independently of the selected image resolution. */
+.screen img,.phone img,.fam .thumb{height:auto}
+.screen img{width:100%}
+.full-shot{display:block; cursor:zoom-in}
+.full-shot:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
+/* Keep long filenames and links inside the guide on small screens. */
+.steps-list,.sub,.note,.fcard{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-width:1024px){
+  nav .wrap{gap:16px}
+  .navlinks{--link-gap:16px}
+}
 
 /* STEPS */
 .steps{

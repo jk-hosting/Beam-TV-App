@@ -16,10 +16,9 @@
 <meta name="twitter:description" content="Beam turns an Android TV box into a direct line to your own media — cloud, seedbox and USB drives in one native Leanback library, streamed raw to the big screen. Free 7-day trial, then a one-time purchase with no subscription. Beam Mobile and Beam Receiver are free.">
 <meta name="twitter:image" content="https://streamwithbeam.com/screenshots/hub-v4.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231A1A1A'/><polygon points='35,25 78,50 35,75' fill='%237EA6FF'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=d3d70833">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=2f67fda4">
 <script>
 /* Links into the old single page (index.html#mobile, #playback, …) land on the page that now holds that section. */
 (function(){var m={sources:"tv.html#sources",experience:"tv.html#experience",kids:"tv.html#kids",playback:"tv.html#playback",dashboard:"tv.html#dashboard",sharing:"tv.html#sharing",engine:"tv.html#engine",mobile:"mobile.html",receiver:"receiver.html"};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
@@ -74,7 +73,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="screen"><img src="screenshots/hub-v4.png" alt="Beam home hub — the title logo over a cinematic hero, with Continue Watching cards that carry each title's logo"></div>
+      <div class="screen"><a class="full-shot" href="screenshots/hub-v4.png" title="Open full-size screenshot"><img src="assets/previews/hub-v4-640.webp" srcset="assets/previews/hub-v4-640.webp 640w, assets/previews/hub-v4-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 50px), (max-width: 1120px) calc(53vw - 52px), 540px" width="1920" height="1080" alt="Beam home hub — the title logo over a cinematic hero, with Continue Watching cards that carry each title's logo" fetchpriority="high"></a></div>
     </div>
   </div>
 </header>
@@ -90,21 +89,21 @@
     </div>
     <div class="family">
       <a class="fam" href="tv.html">
-        <img class="thumb" src="screenshots/grid-v4.png" alt="" loading="lazy">
+        <img class="thumb" src="assets/previews/grid-v4-640.webp" srcset="assets/previews/grid-v4-640.webp 640w, assets/previews/grid-v4-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 98px), 294px" width="1920" height="1080" alt="" loading="lazy" decoding="async">
         <span class="eyebrow">Beam · Android TV · included</span>
         <h3>The library</h3>
         <p>Cloud, seedbox and USB drives in one native TV library, with the engines, the player and the dashboard.</p>
         <span class="go">See the TV app →</span>
       </a>
       <a class="fam" href="mobile.html">
-        <img class="thumb top" src="screenshots/mobile-home-v2.png" alt="" loading="lazy">
+        <img class="thumb top" src="assets/previews/mobile-home-v2-320.webp" srcset="assets/previews/mobile-home-v2-320.webp 320w, assets/previews/mobile-home-v2-640.webp 640w" sizes="(max-width: 900px) calc(100vw - 98px), 294px" width="824" height="1830" alt="" loading="lazy" decoding="async">
         <span class="eyebrow">Beam Mobile · Phone &amp; tablet · included</span>
         <h3>The library, in your hand</h3>
         <p>Browse and play your TV's library on a phone, send titles to the TV, download for offline and cast to any TV.</p>
         <span class="go">See Beam Mobile →</span>
       </a>
       <a class="fam" href="receiver.html">
-        <img class="thumb" src="screenshots/receiver-player-v1.png" alt="" loading="lazy">
+        <img class="thumb" src="assets/previews/receiver-player-v1-640.webp" srcset="assets/previews/receiver-player-v1-640.webp 640w, assets/previews/receiver-player-v1-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 98px), 294px" width="1920" height="1080" alt="" loading="lazy" decoding="async">
         <span class="eyebrow">Beam Receiver · Android TV · included</span>
         <h3>Any TV, a cast target</h3>
         <p>A light app that lets any Android TV play your phone's downloads through Beam's player, HDR and audio passthrough included.</p>
@@ -146,11 +145,11 @@
       <button class="gtab" type="button" role="tab" id="t-player" aria-controls="g-player" aria-selected="false">Player</button>
       <button class="gtab" type="button" role="tab" id="t-dash" aria-controls="g-dash" aria-selected="false">Dashboard</button>
       </div>
-    <figure class="gpanel" role="tabpanel" id="g-title" aria-labelledby="t-title"><div class="screen"><img src="screenshots/detail-v1.png" alt="A movie's title page: logo, ratings, actions, genres and cast."></div><figcaption>A movie's title page: logo, ratings, actions, genres and cast. <a href="tv.html#title-pages">More →</a></figcaption></figure>
-    <figure class="gpanel" role="tabpanel" id="g-library" aria-labelledby="t-library"><div class="screen"><img src="screenshots/grid-v4.png" alt="Every drive and cloud on one poster wall, with the A–Z quick jump." loading="lazy"></div><figcaption>Every drive and cloud on one poster wall, with the A–Z quick jump. <a href="tv.html#experience">More →</a></figcaption></figure>
-    <figure class="gpanel" role="tabpanel" id="g-kids" aria-labelledby="t-kids"><div class="screen"><img src="screenshots/kids-v1.png" alt="The Kids hub: big cards, their titles only." loading="lazy"></div><figcaption>The Kids hub: big cards, their titles only. <a href="tv.html#kids">More →</a></figcaption></figure>
-    <figure class="gpanel" role="tabpanel" id="g-player" aria-labelledby="t-player"><div class="screen"><img src="screenshots/player-v3.png" alt="The player with its live stats overlay." loading="lazy"></div><figcaption>The player with its live stats overlay. <a href="tv.html#playback">More →</a></figcaption></figure>
-    <figure class="gpanel" role="tabpanel" id="g-dash" aria-labelledby="t-dash"><div class="screen"><img src="screenshots/dashboard-home-v1.png" alt="The web dashboard's Home, served by the TV box to any browser." loading="lazy"></div><figcaption>The web dashboard's Home, served by the TV box to any browser. <a href="tv.html#dashboard">More →</a></figcaption></figure>
+    <figure class="gpanel" role="tabpanel" id="g-title" aria-labelledby="t-title"><div class="screen"><a class="full-shot" href="screenshots/detail-v1.png" title="Open full-size screenshot"><img src="assets/previews/detail-v1-640.webp" srcset="assets/previews/detail-v1-640.webp 640w, assets/previews/detail-v1-1200.webp 1200w" sizes="(max-width: 1028px) calc(100vw - 50px), 978px" width="1920" height="1080" alt="A movie's title page: logo, ratings, actions, genres and cast." loading="lazy" decoding="async"></a></div><figcaption>A movie's title page: logo, ratings, actions, genres and cast. <a href="tv.html#title-pages">More →</a></figcaption></figure>
+    <figure class="gpanel" role="tabpanel" id="g-library" aria-labelledby="t-library"><div class="screen"><a class="full-shot" href="screenshots/grid-v4.png" title="Open full-size screenshot"><img src="assets/previews/grid-v4-640.webp" srcset="assets/previews/grid-v4-640.webp 640w, assets/previews/grid-v4-1200.webp 1200w" sizes="(max-width: 1028px) calc(100vw - 50px), 978px" width="1920" height="1080" alt="Every drive and cloud on one poster wall, with the A–Z quick jump." loading="lazy" decoding="async"></a></div><figcaption>Every drive and cloud on one poster wall, with the A–Z quick jump. <a href="tv.html#experience">More →</a></figcaption></figure>
+    <figure class="gpanel" role="tabpanel" id="g-kids" aria-labelledby="t-kids"><div class="screen"><a class="full-shot" href="screenshots/kids-v1.png" title="Open full-size screenshot"><img src="assets/previews/kids-v1-640.webp" srcset="assets/previews/kids-v1-640.webp 640w, assets/previews/kids-v1-1200.webp 1200w" sizes="(max-width: 1028px) calc(100vw - 50px), 978px" width="1920" height="1080" alt="The Kids hub: big cards, their titles only." loading="lazy" decoding="async"></a></div><figcaption>The Kids hub: big cards, their titles only. <a href="tv.html#kids">More →</a></figcaption></figure>
+    <figure class="gpanel" role="tabpanel" id="g-player" aria-labelledby="t-player"><div class="screen"><a class="full-shot" href="screenshots/player-v3.png" title="Open full-size screenshot"><img src="assets/previews/player-v3-640.webp" srcset="assets/previews/player-v3-640.webp 640w, assets/previews/player-v3-1200.webp 1200w" sizes="(max-width: 1028px) calc(100vw - 50px), 978px" width="1920" height="1080" alt="The player with its live stats overlay." loading="lazy" decoding="async"></a></div><figcaption>The player with its live stats overlay. <a href="tv.html#playback">More →</a></figcaption></figure>
+    <figure class="gpanel" role="tabpanel" id="g-dash" aria-labelledby="t-dash"><div class="screen"><a class="full-shot" href="screenshots/dashboard-home-v1.png" title="Open full-size screenshot"><img src="assets/previews/dashboard-home-v1-640.webp" srcset="assets/previews/dashboard-home-v1-640.webp 640w, assets/previews/dashboard-home-v1-1200.webp 1200w" sizes="(max-width: 1028px) calc(100vw - 50px), 978px" width="1600" height="1088" alt="The web dashboard's Home, served by the TV box to any browser." loading="lazy" decoding="async"></a></div><figcaption>The web dashboard's Home, served by the TV box to any browser. <a href="tv.html#dashboard">More →</a></figcaption></figure>
     </div>
   </div>
 </section>

@@ -17,10 +17,9 @@
 <meta name="twitter:image" content="https://streamwithbeam.com/books/assets/art/beam-books.jpg?v=2">
 <link rel="canonical" href="https://streamwithbeam.com/books/">
 <link rel="icon" type="image/svg+xml" href="assets/icons/beam-books.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=c75654bb">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=2f67fda4">
 <style>
   /* Pair the sample book with its open page, like the album and player in Music. */
   .phero .wrap{display:grid; grid-template-columns:1.08fr 1fr; gap:48px; align-items:center}
@@ -36,10 +35,6 @@
   .phone img{height:auto; border-radius:19px}
   .phone:hover,.phone:focus-visible{border-color:var(--accent)}
   .book-preview .phone{position:absolute; width:40%; bottom:1%; right:4%; transform:rotate(5deg); box-shadow:0 20px 36px #0009}
-  @media(min-width:901px) and (max-width:1024px){
-    nav .wrap{gap:16px}
-    .navlinks{--link-gap:16px}
-  }
   @media(max-width:900px){
     .phero{padding-top:32px}
     .phero .wrap{grid-template-columns:1fr; gap:0}
@@ -59,7 +54,6 @@
   .bshots.one figure{flex-basis:255px}
   .bshots figure+figure{margin-top:40px}
   /* Keep the app links on stable rows while the web fonts load. */
-  .appbar{font-family:system-ui,sans-serif}
   @media(max-width:680px){
     .appbar{display:grid; grid-template-columns:auto repeat(2,minmax(0,132px)); gap:6px 8px; padding:9px 12px}
     .appbar .lbl{grid-row:span 2}
